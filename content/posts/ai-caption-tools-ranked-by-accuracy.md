@@ -8,7 +8,7 @@ excerpt: "Street noise, crosstalk and a very mumbly guest — the conditions tha
 author: "Sajid Hussain"
 authorRole: "Founder & Editor"
 initials: "SH"
-avatarColor: "#b97a1d"
+avatarColor: "#2563eb"
 date: "2026-11-23"
 displayDate: "Nov 23, 2026"
 readTime: "11 min read"

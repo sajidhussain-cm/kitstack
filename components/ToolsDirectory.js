@@ -1,14 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { TOOLS, TOOL_CATEGORIES, toolInitials } from "../lib/tools";
-import { Stars } from "./ReviewBlocks";
+import { TOOLS, TOOL_CATEGORIES } from "../lib/tools";
+import ToolCard from "./ToolCard";
 
 const PRICING_FILTERS = ["All pricing", "Free", "Freemium", "Paid"];
 
-export default function ToolsDirectory() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
+export default function ToolsDirectory({ initialQuery = "", initialCategory = "all" }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [category, setCategory] = useState(
+    TOOL_CATEGORIES.some((c) => c.slug === initialCategory) ? initialCategory : "all"
+  );
   const [pricing, setPricing] = useState("All pricing");
 
   const results = useMemo(() => {
@@ -78,7 +80,7 @@ export default function ToolsDirectory() {
           <p>Try a shorter word, or clear the filters to browse the whole directory.</p>
           <button
             type="button"
-            className="btn btn-gold"
+            className="btn btn-blue"
             onClick={() => {
               setQuery("");
               setCategory("all");
@@ -91,34 +93,7 @@ export default function ToolsDirectory() {
       ) : (
         <div className="tools-grid">
           {results.map((tool) => (
-            <article className="tool-card" key={tool.name}>
-              <div className="tool-top">
-                <span className="tool-tile" style={{ background: tool.color }}>
-                  {toolInitials(tool.name)}
-                </span>
-                <div className="tool-name-wrap">
-                  <h3>{tool.name}</h3>
-                  <span className="tool-cat">
-                    {TOOL_CATEGORIES.find((c) => c.slug === tool.category)?.label}
-                  </span>
-                </div>
-                <span className={`tool-badge ${tool.pricing.toLowerCase()}`}>{tool.pricing}</span>
-              </div>
-              <div className="tool-rating">
-                <Stars rating={tool.rating} />
-                <span className="tool-rating-num">{tool.rating.toFixed(1)}</span>
-                <span className="tool-rating-label">Our rating</span>
-              </div>
-              <p className="tool-blurb">{tool.blurb}</p>
-              <a
-                className="tool-btn"
-                href={tool.url}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-              >
-                View Tool →
-              </a>
-            </article>
+            <ToolCard key={tool.name} tool={tool} />
           ))}
         </div>
       )}

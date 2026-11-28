@@ -36,7 +36,7 @@ export default function EditPostLoader({ slug }) {
       <div className="adm-empty">
         <h2>That post could not be found</h2>
         <p>It may have been deleted. Head back to the list to pick another.</p>
-        <Link className="btn btn-gold" href="/admin/posts">
+        <Link className="btn btn-blue" href="/admin/posts">
           ← Back to posts
         </Link>
       </div>

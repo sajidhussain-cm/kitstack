@@ -10,7 +10,7 @@ export function LogoMark() {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <path
           d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z"
-          fill="#10182e"
+          fill="#ffffff"
         />
       </svg>
     </span>
@@ -47,7 +47,7 @@ export default function Header() {
               <path d="M16 16 21 21" />
             </svg>
           </Link>
-          <Link className="btn btn-gold" href="/#newsletter">
+          <Link className="btn btn-blue" href="/#newsletter">
             Subscribe free
           </Link>
         </div>

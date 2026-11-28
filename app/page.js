@@ -1,147 +1,171 @@
 import Link from "next/link";
-import { getAllPosts, getFeaturedPost, getTallPosts } from "../lib/posts";
-import { PostCard, TallCard, Avatar } from "../components/Cards";
+import { getAllPosts, getTallPosts } from "../lib/posts";
+import { TOOLS } from "../lib/tools";
+import { PostCard, TallCard } from "../components/Cards";
+import ToolCard from "../components/ToolCard";
 import NewsletterBox from "../components/NewsletterBox";
-
-const LATEST_UPDATES = [
-  {
-    title: "Descript's AI co-editor, explained",
-    when: "Review · Nov 2026",
-    image: "/img/editing-timeline.jpg",
-    alt: "Editing timeline",
-    slug: "descript-revisited",
-  },
-  {
-    title: "6 caption tools compared: which need the least fixing?",
-    when: "Review · Nov 2026",
-    image: "/img/phone-setup.jpg",
-    alt: "Phone setup",
-    slug: "ai-caption-tools-ranked-by-accuracy",
-  },
-  {
-    title: "Runway Gen-4 tutorial: your first AI B-roll, step by step",
-    when: "Tutorial · Nov 2026",
-    image: "/img/gear-flatlay.jpg",
-    alt: "Camera gear",
-    slug: "runway-gen-4-tutorial",
-  },
-  {
-    title: "9 free thumbnail tools that don't watermark your work",
-    when: "Guide · Nov 2026",
-    image: "/img/tablet-sketch.jpg",
-    alt: "Tablet sketching",
-    slug: "free-ai-thumbnail-tools-no-watermark",
-  },
-];
-
-const TOP5 = [
-  { title: "7 AI video editors compared", reads: "Editor's pick", slug: "we-tested-7-ai-video-editors" },
-  { title: "ElevenLabs vs Murf: which voice sounds human?", reads: "Comparison", slug: "elevenlabs-vs-murf" },
-  { title: "9 free thumbnail tools, zero watermarks", reads: "Free tools guide", slug: "free-ai-thumbnail-tools-no-watermark" },
-  { title: "Caption tools ranked: which need the least fixing?", reads: "Review", slug: "ai-caption-tools-ranked-by-accuracy" },
-  { title: "ChatGPT vs Claude for video scripts", reads: "Comparison", slug: "chatgpt-vs-claude-video-scripts" },
-];
-
-const TAGS = [
-  "#video-editing", "#voice-over", "#captions", "#thumbnails", "#shorts",
-  "#podcasting", "#free-tools", "#scriptwriting", "#b-roll", "#pricing",
-];
-
-const FILTERS = [
-  { label: "All", href: null },
-  { label: "Reviews", href: "/category/reviews" },
-  { label: "Comparisons", href: "/category/comparisons" },
-  { label: "Tutorials", href: "/category/tutorials" },
-  { label: "Free Tools", href: "/category/free-tools" },
-  { label: "Alternatives", href: "/category/comparisons" },
-];
 
 export const revalidate = 60;
 
+const HERO_CHIPS = [
+  { label: "Video Editing", href: "/tools?c=video" },
+  { label: "Voice & Audio", href: "/tools?c=voice" },
+  { label: "Captions", href: "/tools?c=captions" },
+  { label: "Thumbnails & Design", href: "/tools?c=design" },
+  { label: "Writing & Scripts", href: "/tools?c=writing" },
+  { label: "Podcast", href: "/tools?c=podcast" },
+  { label: "Free Tools", href: "/tools?c=free" },
+];
+
+const FEATURED_TOOL_NAMES = [
+  "Descript",
+  "ElevenLabs",
+  "CapCut",
+  "DaVinci Resolve",
+  "Midjourney",
+  "Canva",
+  "Opus Clip",
+  "Captions",
+  "Claude",
+  "Runway",
+  "Riverside",
+  "Submagic",
+];
+
+const CATEGORY_CARDS = [
+  {
+    slug: "reviews",
+    label: "Reviews",
+    href: "/category/reviews",
+    blurb: "One tool at a time, rated in the open — strengths, weak spots and the real price.",
+    icon: (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" />
+      </svg>
+    ),
+  },
+  {
+    slug: "comparisons",
+    label: "Comparisons",
+    href: "/category/comparisons",
+    blurb: "Head-to-head matchups on the same jobs, with a clear winner for each use case.",
+    icon: (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5" />
+      </svg>
+    ),
+  },
+  {
+    slug: "tutorials",
+    label: "Tutorials",
+    href: "/category/tutorials",
+    blurb: "Step-by-step workflows you can follow along with, from first click to final export.",
+    icon: (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" />
+      </svg>
+    ),
+  },
+  {
+    slug: "free-tools",
+    label: "Free Tools",
+    href: "/category/free-tools",
+    blurb: "Tools that cost nothing — or have a free tier genuinely worth using. No watermark traps.",
+    icon: (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+        <circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    slug: "latest",
+    label: "Latest",
+    href: "/category/latest",
+    blurb: "Everything new on Stackloria, newest first — reviews, comparisons and guides.",
+    icon: (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.5 2" />
+      </svg>
+    ),
+  },
+];
+
 export default async function HomePage() {
-  const featured = await getFeaturedPost();
   const tall = await getTallPosts();
-  const grid = (await getAllPosts()).filter((p) => p.slug !== featured.slug).slice(0, 6);
+  const latest = (await getAllPosts()).slice(0, 6);
+  const featuredTools = FEATURED_TOOL_NAMES.map((name) =>
+    TOOLS.find((t) => t.name === name)
+  ).filter(Boolean);
 
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="hero">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-img" src={featured.image} alt={featured.imageAlt || ""} />
-        <div className="container hero-in">
-          <span className="chip gold">★ Featured Review · Video Editing</span>
-          <h1>
-            <Link href={`/posts/${featured.slug}`}>{featured.title}</Link>
-          </h1>
-          <p>{featured.excerpt}</p>
-          <div className="hero-cta">
-            <Link className="btn btn-gold" href={`/posts/${featured.slug}`}>
-              Read the full comparison →
-            </Link>
-            <span className="note">Our rating: 9.2 / 10 for the winner · Prices checked Nov 2026</span>
-          </div>
-          <div className="meta">
-            <Avatar post={featured} />
-            <span className="aname">{featured.author}</span>
-            <span>· {featured.authorRole}</span>
-            <span>·</span>
-            <span>{featured.displayDate}</span>
-            <span>·</span>
-            <span>{featured.readTime}</span>
+      <section className="home-hero">
+        <div className="container">
+          <div className="home-hero-in">
+            <span className="kicker">The AI tools directory for creators</span>
+            <h1>
+              Find the right AI tool for the job — <em>without the hype.</em>
+            </h1>
+            <p className="lede">
+              Search {TOOLS.length} AI tools for video editing, voice, captions, design and
+              writing. Every one carries our editorial rating and its real pricing type —
+              researched from official documentation and pricing pages, never paid placements.
+            </p>
+            <form className="hero-search" action="/tools" method="get" role="search">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="M16 16 21 21" />
+              </svg>
+              <input
+                type="search"
+                name="q"
+                placeholder="Search tools — try “captions”, “voice”, “thumbnails”…"
+                aria-label="Search the tools directory"
+              />
+              <button type="submit">Search tools</button>
+            </form>
+            <div className="hero-chips">
+              <span className="hc-label">Popular:</span>
+              {HERO_CHIPS.map((chip) => (
+                <Link key={chip.href} href={chip.href}>
+                  {chip.label}
+                </Link>
+              ))}
+            </div>
+            <p className="hero-note">
+              <b>How we rate:</b> we research every tool, compare it on real creator
+              workflows, and publish the pros, cons and price alongside the score.
+            </p>
           </div>
         </div>
       </section>
 
       <div className="container">
-        {/* ================= STEPS ================= */}
-        <div className="steps">
-          <div className="step">
-            <span className="num">01</span>
-            <div>
-              <h4>We research every tool</h4>
-              <p>Official documentation, pricing pages and changelogs — checked directly, never copied from a press release.</p>
-            </div>
-          </div>
-          <div className="step">
-            <span className="num">02</span>
-            <div>
-              <h4>We compare on real workflows</h4>
-              <p>The jobs creators actually do — rough cuts, captions, voice-over, clips — not the polished demos from launch videos.</p>
-            </div>
-          </div>
-          <div className="step">
-            <span className="num">03</span>
-            <div>
-              <h4>We show our working</h4>
-              <p>Pros, cons, prices and our editorial rating, all on the page. Vendors don&apos;t get to preview verdicts.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* ================= TOOLS DIRECTORY TEASER ================= */}
-        <section className="tools-strip">
-          <div className="tools-strip-in">
-            <div>
-              <span className="kicker">The directory</span>
-              <h2>Every tool we cover, in one searchable list</h2>
-              <p>
-                Video editors, voice tools, caption apps, thumbnail makers and more — each
-                with our editorial rating and its real pricing type.
-              </p>
-            </div>
-            <Link className="btn btn-gold" href="/tools">
-              Browse the Tools Directory →
-            </Link>
-          </div>
-        </section>
-
-        {/* ================= TALL CARDS ================= */}
+        {/* ================= FEATURED TOOLS ================= */}
         <section className="section">
           <div className="section-head">
             <div>
-              <span className="kicker">Start here</span>
-              <h2>Essential guides</h2>
+              <span className="kicker">Start with the best</span>
+              <h2>Featured tools</h2>
+            </div>
+            <Link href="/tools">Browse all {TOOLS.length} tools →</Link>
+          </div>
+          <div className="tools-grid">
+            {featuredTools.map((tool) => (
+              <ToolCard key={tool.name} tool={tool} />
+            ))}
+          </div>
+        </section>
+
+        {/* ================= TRENDING ================= */}
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <span className="kicker">On the site now</span>
+              <h2>Trending guides</h2>
             </div>
             <Link href="/category/latest">All guides →</Link>
           </div>
@@ -152,89 +176,47 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ================= MAIN + RAIL ================= */}
-        <div className="layout">
-          <main>
-            <div className="section-head" style={{ marginBottom: 18 }}>
-              <div>
-                <span className="kicker">The latest</span>
-                <h2>Fresh off the wire</h2>
-              </div>
-              <Link href="/category/latest">View all →</Link>
+        {/* ================= LATEST ARTICLES ================= */}
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <span className="kicker">Fresh off the wire</span>
+              <h2>Latest articles</h2>
             </div>
-            <div className="filter-row">
-              {FILTERS.map((f) =>
-                f.href ? (
-                  <Link key={f.label} href={f.href}>
-                    {f.label}
-                  </Link>
-                ) : (
-                  <span key={f.label} className="on">
-                    {f.label}
-                  </span>
-                )
-              )}
-            </div>
+            <Link href="/category/latest">View all →</Link>
+          </div>
+          <div className="cat-grid" style={{ paddingTop: 0 }}>
+            {latest.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </section>
 
-            <div className="grid">
-              {grid.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
+        {/* ================= CATEGORIES ================= */}
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <span className="kicker">Dig deeper</span>
+              <h2>Browse by category</h2>
             </div>
-
-            <div className="load-row">
-              <Link className="btn btn-outline" href="/category/latest">
-                Load more stories ↓
+          </div>
+          <div className="cat-cards">
+            {CATEGORY_CARDS.map((cat) => (
+              <Link className="cat-card" key={cat.slug} href={cat.href}>
+                <span className="cc-top">
+                  <span className="cc-ic">{cat.icon}</span>
+                </span>
+                <h3>{cat.label}</h3>
+                <p>{cat.blurb}</p>
+                <span className="cc-link">Browse {cat.label} →</span>
               </Link>
-            </div>
-          </main>
+            ))}
+          </div>
+        </section>
 
-          {/* ================= RAIL ================= */}
-          <aside>
-            <div className="rail-box">
-              <h4>
-                <span className="pulse"></span>Latest updates
-              </h4>
-              {LATEST_UPDATES.map((item) => (
-                <div className="latest-item" key={item.title}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.alt} />
-                  <div>
-                    <h5>
-                      <Link href={`/posts/${item.slug}`}>{item.title}</Link>
-                    </h5>
-                    <p className="when">{item.when}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="rail-box">
-              <h4>Editor's picks</h4>
-              {TOP5.map((item, idx) => (
-                <div className="rank-item" key={item.slug}>
-                  <span className="rk">{idx + 1}</span>
-                  <div>
-                    <h5>
-                      <Link href={`/posts/${item.slug}`}>{item.title}</Link>
-                    </h5>
-                    <p className="tmeta">{item.reads}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <NewsletterBox />
-
-            <div className="rail-box">
-              <h4>Popular tags</h4>
-              <div className="tags">
-                {TAGS.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-          </aside>
+        {/* ================= NEWSLETTER ================= */}
+        <div className="home-news">
+          <NewsletterBox />
         </div>
       </div>
     </>

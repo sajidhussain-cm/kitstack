@@ -14,11 +14,11 @@ const CATEGORY_OPTIONS = [
 
 const CHIP_OPTIONS = [
   { value: "rev", label: "Review — blue" },
-  { value: "cmp", label: "Comparison — coral" },
-  { value: "tut", label: "Tutorial — purple" },
+  { value: "cmp", label: "Comparison — violet" },
+  { value: "tut", label: "Tutorial — teal" },
   { value: "free", label: "Free Tools — green" },
   { value: "alt", label: "Alternatives — pink" },
-  { value: "gold", label: "Guide / special — gold" },
+  { value: "blue", label: "Guide / special — deep blue" },
 ];
 
 function slugify(text) {
@@ -261,7 +261,7 @@ export default function PostEditor({ mode, initialRow }) {
           <Link className="btn btn-outline" href="/admin/posts">
             Cancel
           </Link>
-          <button type="submit" className="btn btn-gold" disabled={saving}>
+          <button type="submit" className="btn btn-blue" disabled={saving}>
             {saving ? "Saving…" : isEdit ? "Save changes" : "Save post"}
           </button>
         </div>
@@ -592,7 +592,7 @@ export default function PostEditor({ mode, initialRow }) {
         <Link className="btn btn-outline" href="/admin/posts">
           Cancel
         </Link>
-        <button type="submit" className="btn btn-gold" disabled={saving}>
+        <button type="submit" className="btn btn-blue" disabled={saving}>
           {saving ? "Saving…" : isEdit ? "Save changes" : "Save post"}
         </button>
       </div>

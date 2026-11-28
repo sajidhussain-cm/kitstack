@@ -25,7 +25,7 @@ export function Stars({ rating, size = 15 }) {
               </clipPath>
               <path
                 d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"
-                fill="#e8a33d"
+                fill="#2563eb"
                 clipPath={`url(#starc-${i}-${Math.round(value * 10)})`}
               />
             </svg>

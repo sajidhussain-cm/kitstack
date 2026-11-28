@@ -63,7 +63,7 @@ export default function AdminLayout({ children }) {
               the <strong>ADMIN-SETUP.md</strong> file in the project folder.
               It takes about ten minutes and only has to be done once.
             </p>
-            <Link className="btn btn-gold" href="/">
+            <Link className="btn btn-blue" href="/">
               ← Back to the site
             </Link>
           </div>

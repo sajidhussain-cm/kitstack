@@ -86,7 +86,7 @@ export default function PostList() {
             draft{draftCount === 1 ? "" : "s"}
           </p>
         </div>
-        <Link className="btn btn-gold" href="/admin/posts/new">
+        <Link className="btn btn-blue" href="/admin/posts/new">
           + New post
         </Link>
       </div>
@@ -101,7 +101,7 @@ export default function PostList() {
             Write the first one, or load the existing articles by running the
             seed data in schema.sql (see ADMIN-SETUP.md).
           </p>
-          <Link className="btn btn-gold" href="/admin/posts/new">
+          <Link className="btn btn-blue" href="/admin/posts/new">
             + Write a post
           </Link>
         </div>

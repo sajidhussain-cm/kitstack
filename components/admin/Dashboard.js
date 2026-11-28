@@ -67,7 +67,7 @@ export default function Dashboard() {
           <h1>Dashboard</h1>
           <p className="adm-page-sub">Your Stackloria content at a glance.</p>
         </div>
-        <Link className="btn btn-gold" href="/admin/posts/new">
+        <Link className="btn btn-blue" href="/admin/posts/new">
           + New post
         </Link>
       </div>

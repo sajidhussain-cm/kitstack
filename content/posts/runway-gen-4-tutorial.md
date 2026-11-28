@@ -8,7 +8,7 @@ excerpt: "From a blank prompt to a usable 10-second clip: the settings, prompt s
 author: "Sajid Hussain"
 authorRole: "Founder & Editor"
 initials: "SH"
-avatarColor: "#b97a1d"
+avatarColor: "#2563eb"
 date: "2026-11-20"
 displayDate: "Nov 20, 2026"
 readTime: "13 min read"

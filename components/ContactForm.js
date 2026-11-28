@@ -29,7 +29,7 @@ export default function ContactForm() {
       <label htmlFor="message">Message</label>
       <textarea id="message" name="message" required placeholder="Tell us what you found…" />
       <div style={{ marginTop: 20 }}>
-        <button className="btn btn-gold" type="submit">
+        <button className="btn btn-blue" type="submit">
           Send message →
         </button>
       </div>

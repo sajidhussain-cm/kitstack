@@ -80,7 +80,7 @@ export default function LoginForm() {
             {error && <p className="adm-error">{error}</p>}
             <button
               type="submit"
-              className="btn btn-gold adm-login-btn"
+              className="btn btn-blue adm-login-btn"
               disabled={busy}
             >
               {busy ? "Signing in…" : "Sign in"}

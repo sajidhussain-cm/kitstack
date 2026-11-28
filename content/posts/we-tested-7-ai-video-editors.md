@@ -8,7 +8,7 @@ excerpt: "No demo reels, no vendor talking points. We compared seven editors on 
 author: "Sajid Hussain"
 authorRole: "Founder & Editor"
 initials: "SH"
-avatarColor: "#b97a1d"
+avatarColor: "#2563eb"
 date: "2026-11-27"
 displayDate: "Nov 27, 2026"
 readTime: "14 min read"

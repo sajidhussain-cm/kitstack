@@ -18,7 +18,10 @@ export const metadata = {
   },
 };
 
-export default function ToolsPage() {
+export default async function ToolsPage({ searchParams }) {
+  const params = (await searchParams) || {};
+  const initialQuery = typeof params.q === "string" ? params.q : "";
+  const initialCategory = typeof params.c === "string" ? params.c : "all";
   return (
     <div className="container">
       <section className="tools-hero">
@@ -32,7 +35,7 @@ export default function ToolsPage() {
           articles themselves, never paid placements.
         </p>
       </section>
-      <ToolsDirectory />
+      <ToolsDirectory initialQuery={initialQuery} initialCategory={initialCategory} />
       <p className="tools-note">
         Some “View Tool” links are affiliate links — they never change a rating. Read our{" "}
         <a href="/affiliate-disclosure">affiliate disclosure</a>. Prices and plans checked

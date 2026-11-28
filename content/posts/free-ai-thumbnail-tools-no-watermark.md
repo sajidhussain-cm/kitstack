@@ -8,7 +8,7 @@ excerpt: "Every tool judged at export time — because free often ends the secon
 author: "Sajid Hussain"
 authorRole: "Founder & Editor"
 initials: "SH"
-avatarColor: "#b97a1d"
+avatarColor: "#2563eb"
 date: "2026-11-25"
 displayDate: "Nov 25, 2026"
 readTime: "7 min read"
