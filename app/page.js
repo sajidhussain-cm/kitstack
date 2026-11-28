@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getAllPosts, getTallPosts } from "../lib/posts";
-import { TOOLS } from "../lib/tools";
+import { TOOLS, TOOL_CATEGORIES, toolInitials } from "../lib/tools";
 import { PostCard, TallCard } from "../components/Cards";
 import ToolCard from "../components/ToolCard";
+import { Stars } from "../components/ReviewBlocks";
 import NewsletterBox from "../components/NewsletterBox";
 
 export const revalidate = 60;
@@ -98,6 +99,7 @@ export default async function HomePage() {
   const featuredTools = FEATURED_TOOL_NAMES.map((name) =>
     TOOLS.find((t) => t.name === name)
   ).filter(Boolean);
+  const topTools = [...TOOLS].sort((a, b) => b.rating - a.rating).slice(0, 4);
 
   return (
     <>
@@ -105,40 +107,78 @@ export default async function HomePage() {
       <section className="home-hero">
         <div className="container">
           <div className="home-hero-in">
-            <span className="kicker">The AI tools directory for creators</span>
-            <h1>
-              Find the right AI tool for the job — <em>without the hype.</em>
-            </h1>
-            <p className="lede">
-              Search {TOOLS.length} AI tools for video editing, voice, captions, design and
-              writing. Every one carries our editorial rating and its real pricing type —
-              researched from official documentation and pricing pages, never paid placements.
-            </p>
-            <form className="hero-search" action="/tools" method="get" role="search">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-                <circle cx="10.8" cy="10.8" r="6.8" />
-                <path d="M16 16 21 21" />
-              </svg>
-              <input
-                type="search"
-                name="q"
-                placeholder="Search tools — try “captions”, “voice”, “thumbnails”…"
-                aria-label="Search the tools directory"
-              />
-              <button type="submit">Search tools</button>
-            </form>
-            <div className="hero-chips">
-              <span className="hc-label">Popular:</span>
-              {HERO_CHIPS.map((chip) => (
-                <Link key={chip.href} href={chip.href}>
-                  {chip.label}
+            <div className="home-hero-grid">
+              <div className="home-hero-main">
+                <span className="kicker">The AI tools directory for creators</span>
+                <h1>
+                  Find the right AI tool for the job — <em>without the hype.</em>
+                </h1>
+                <p className="lede">
+                  Search {TOOLS.length} AI tools for video editing, voice, captions, design and
+                  writing. Every one carries our editorial rating and its real pricing type —
+                  researched from official documentation and pricing pages, never paid placements.
+                </p>
+                <form className="hero-search" action="/tools" method="get" role="search">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                    <circle cx="10.8" cy="10.8" r="6.8" />
+                    <path d="M16 16 21 21" />
+                  </svg>
+                  <input
+                    type="search"
+                    name="q"
+                    placeholder="Search tools — try “captions”, “voice”, “thumbnails”…"
+                    aria-label="Search the tools directory"
+                  />
+                  <button type="submit">Search tools</button>
+                </form>
+                <div className="hero-chips">
+                  <span className="hc-label">Popular:</span>
+                  {HERO_CHIPS.map((chip) => (
+                    <Link key={chip.href} href={chip.href}>
+                      {chip.label}
+                    </Link>
+                  ))}
+                </div>
+                <p className="hero-note">
+                  <b>How we rate:</b> we research every tool, compare it on real creator
+                  workflows, and publish the pros, cons and price alongside the score.
+                </p>
+              </div>
+              <aside className="hero-panel" aria-label="Top rated tools">
+                <h2 className="hero-panel-title">Top rated by our editors</h2>
+                <div className="hero-panel-list">
+                  {topTools.map((tool) => (
+                    <a
+                      className="hero-panel-row"
+                      key={tool.name}
+                      href={tool.url}
+                      target="_blank"
+                      rel="sponsored nofollow noopener"
+                    >
+                      <span className="tool-tile" style={{ background: tool.color }}>
+                        {toolInitials(tool.name)}
+                      </span>
+                      <span className="hero-panel-meta">
+                        <span className="hero-panel-name">{tool.name}</span>
+                        <span className="hero-panel-cat">
+                          {TOOL_CATEGORIES.find((c) => c.slug === tool.category)?.label}
+                        </span>
+                      </span>
+                      <span className="hero-panel-score">
+                        <Stars rating={tool.rating} size={13} />
+                        <span className="hero-panel-num">{tool.rating.toFixed(1)}</span>
+                      </span>
+                      <span className={`tool-badge ${tool.pricing.toLowerCase()}`}>
+                        {tool.pricing}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <Link className="hero-panel-more" href="/tools">
+                  Browse all {TOOLS.length} tools →
                 </Link>
-              ))}
+              </aside>
             </div>
-            <p className="hero-note">
-              <b>How we rate:</b> we research every tool, compare it on real creator
-              workflows, and publish the pros, cons and price alongside the score.
-            </p>
           </div>
         </div>
       </section>
