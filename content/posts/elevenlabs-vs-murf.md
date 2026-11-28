@@ -16,6 +16,12 @@ image: "/img/voice-booth.jpg"
 imageAlt: "Recording a voice-over in a small booth"
 verdict: "ElevenLabs wins on realism — breath, emphasis and emotion that survive a full narration. Murf wins on price, studio workflow and team features. If voice IS the product, pay for ElevenLabs; if voice is one part of it, Murf is the smarter bill."
 affiliate: true
+score: "9.1"
+highlights: [{"label":"Best for Realism","tool":"ElevenLabs","why":"Breath, emphasis and emotion that survive a full narration — 9.1 for overall realism in our ratings."},{"label":"Best Value","tool":"Murf","why":"Generous generation time and a full studio built in — 9.0 for value in our ratings."},{"label":"Best for E-learning","tool":"Murf","why":"Takes our clarity rating (8.6) and makes pronunciation fixes quick to find and apply."},{"label":"Best for Emotion","tool":"ElevenLabs","why":"Performed rather than directed emotion — 9.3 in our ratings, the biggest gap in this comparison."}]
+compare: {"columns":["ElevenLabs","Murf"],"rows":[{"label":"Price","values":["Creator $22/mo · Starter $5/mo","Basic $19/mo · Pro $26/mo"]},{"label":"Free plan","values":["Yes — small monthly credit allowance","Free trial — limited minutes, no downloads"]},{"label":"Best for","values":["Narration, audiobooks, character work","E-learning, explainers, team production"]},{"label":"Our rating","values":["9.1 — overall realism","7.8 — overall realism"]}]}
+subscores: [{"label":"Overall realism","score":9.1},{"label":"Emotion & emphasis","score":9.3},{"label":"Narration","score":9},{"label":"Value for money","score":7.4}]
+pros: ["Most human-sounding voices we have compared","Emotion and emphasis that respond to the text itself","Voice cloning that preserves the quirks of a real voice"]
+cons: ["Long-form work burns credits faster than new users expect","The most expressive settings can drift between generations","You still need other tools to produce a finished video"]
 ---
 ## How we compared them
 

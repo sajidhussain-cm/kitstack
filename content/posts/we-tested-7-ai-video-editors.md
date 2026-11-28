@@ -18,6 +18,10 @@ score: "9.2"
 verdict: "Descript takes the win in our research: text-based editing is the fastest route through talking-head footage, and its caption and audio tools are among the strongest here. CapCut Desktop is the best free starting point; Runway is the specialist to rent for AI shots, not your daily editor."
 affiliate: true
 featured: true
+highlights: [{"label":"Best Overall","tool":"Descript","why":"Text-based editing is the fastest route through talking-head footage, with captions and audio tools among the strongest here."},{"label":"Best Free","tool":"CapCut Desktop","why":"Top-tier captions and a full editor at no cost — the strongest free option we have compared."},{"label":"Best for Finishing","tool":"Premiere Pro","why":"The professional standard for polish, colour and layered audio once the rough cut is done."},{"label":"Best for AI Shots","tool":"Runway","why":"A specialist for generating shots you cannot film — subscribe in the months you need it."}]
+compare: {"columns":["Descript","CapCut Desktop","Premiere Pro","Runway"],"rows":[{"label":"Price","values":["$24/mo","Free / $7.99 Pro","$22.99/mo","$15/mo"]},{"label":"Free plan","values":["Limited free plan","Yes — the editor is free","Free trial only","Limited free plan"]},{"label":"Best for","values":["Talking-head and interview work","Beginners and social cutdowns","Finishing and polished client work","Generating shots you cannot film"]},{"label":"Our rating","values":["9.2 — our winner","Top free pick","The pro standard","Specialist pick"]}]}
+pros: ["Fastest rough-cut workflow for speech-driven video","Top-tier captions that are easy to correct","Audio cleanup and filler-word removal built in"]
+cons: ["Finishing, colour and layered audio still belong in a timeline editor","Transcription hours are the tier limit that actually bites","Paid — the free route in this group is CapCut"]
 ---
 ## The kind of work we judged them on
 

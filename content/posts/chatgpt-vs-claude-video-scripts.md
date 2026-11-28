@@ -16,6 +16,12 @@ image: "/img/headphones-laptop.jpg"
 imageAlt: "Laptop and headphones workspace"
 verdict: "Claude writes the script we'd rather shoot — warmer hooks, more natural dialogue. ChatGPT is the better production assistant: structure, variants and titles at speed. Most creators should use both, in that order."
 affiliate: false
+score: "8.4"
+highlights: [{"label":"Best for Scripts","tool":"Claude","why":"Warmer hooks and more natural dialogue — the script we would rather shoot."},{"label":"Best for Production","tool":"ChatGPT","why":"Outlines, segment plans and variants at speed — the better production assistant."},{"label":"Best Ad Reads","tool":"Claude","why":"Sounds like a recommendation, not a press release — 8.5 vs 7.0 in our job ratings."},{"label":"Best Titles","tool":"ChatGPT","why":"More usable title and thumbnail variants, faster — 9.0 vs 7.5 in our job ratings."}]
+compare: {"columns":["ChatGPT","Claude"],"rows":[{"label":"Price","values":["Plus $20/mo","Pro $20/mo"]},{"label":"Free plan","values":["Yes, with limits","Yes, with limits"]},{"label":"Best for","values":["Structure, titles, production packages","Hooks, dialogue, ad reads"]},{"label":"Our rating","values":["8.0 / 10 across five jobs","8.4 / 10 across five jobs"]}]}
+subscores: [{"label":"Short hooks","score":9},{"label":"Ad reads","score":8.5},{"label":"Rewriting flat intros","score":9},{"label":"Titles & thumbnails","score":7.5}]
+pros: ["Opens on the tension — hooks that sound human","Ad reads that bury the brief inside the host's voice","Careful with facts when rescuing a flat intro"]
+cons: ["Explainer structure can wander and runtimes balloon","Titles are slightly too literary for thumbnail decisions","Can drop a sponsor talking point entirely"]
 ---
 
 ## The Comparison We Actually Wanted to Read

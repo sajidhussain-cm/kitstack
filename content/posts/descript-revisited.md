@@ -17,6 +17,8 @@ imageAlt: "Video editing timeline on a monitor"
 score: "8.8"
 verdict: "Still the fastest way to turn raw talking-head footage into a clean rough cut. The AI co-editor earns its keep on structure and filler-word cleanup; power editors will still finish in a traditional timeline."
 affiliate: true
+pros: ["AI co-editor produces sensible structural first drafts","Studio Sound is more restrained and usable than before","Filler-word cleanup respects context better","Captions and auto-chapters are faster to ship"]
+cons: ["Export quirks have not gone away","Proper names still break the transcript","The timeline ceiling is still there on complex projects"]
 ---
 
 ## Why We Came Back to Descript

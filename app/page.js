@@ -119,6 +119,23 @@ export default async function HomePage() {
           </div>
         </div>
 
+        {/* ================= TOOLS DIRECTORY TEASER ================= */}
+        <section className="tools-strip">
+          <div className="tools-strip-in">
+            <div>
+              <span className="kicker">The directory</span>
+              <h2>Every tool we cover, in one searchable list</h2>
+              <p>
+                Video editors, voice tools, caption apps, thumbnail makers and more — each
+                with our editorial rating and its real pricing type.
+              </p>
+            </div>
+            <Link className="btn btn-gold" href="/tools">
+              Browse the Tools Directory →
+            </Link>
+          </div>
+        </section>
+
         {/* ================= TALL CARDS ================= */}
         <section className="section">
           <div className="section-head">

@@ -1,10 +1,10 @@
-import PostList from "../../components/admin/PostList";
+import Dashboard from "../../components/admin/Dashboard";
 
 export const metadata = {
-  title: "Admin — Posts",
+  title: "Admin — Dashboard",
   robots: { index: false, follow: false },
 };
 
 export default function AdminDashboardPage() {
-  return <PostList />;
+  return <Dashboard />;
 }

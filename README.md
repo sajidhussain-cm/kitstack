@@ -1,8 +1,8 @@
-# KitStack
+# Stackloria
 
 Independent, hands-on reviews of AI tools for video creators and freelancers.
 Built with Next.js (App Router) and plain CSS. The design implements the
-owner-selected "KitStack" portal layout: navy header with gold accent,
+owner-selected "Stackloria" portal layout: navy header with gold accent,
 Trending Now ticker, full-bleed photo hero, most-read tall cards, dense
 latest grid with a Latest Updates rail.
 

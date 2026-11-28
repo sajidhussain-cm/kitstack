@@ -82,41 +82,51 @@ export default function AdminLayout({ children }) {
     );
   }
 
+  const navClass = (key) => {
+    if (key === "dashboard") return pathname === "/admin" ? "on" : "";
+    if (key === "new") return pathname === "/admin/posts/new" ? "on" : "";
+    // posts: the list and the edit screens
+    return pathname === "/admin/posts" ||
+      (pathname.startsWith("/admin/posts/") && pathname !== "/admin/posts/new")
+      ? "on"
+      : "";
+  };
+
   return (
     <div className="adm-shell">
-      <header className="adm-topbar">
-        <div className="adm-topbar-in">
-          <Link href="/admin" className="adm-brand">
-            <LogoMark />
-            <span className="logo-text">
-              Kit<em>Stack</em>
-            </span>
-            <span className="adm-brand-tag">Admin</span>
+      <aside className="adm-sidebar">
+        <Link href="/admin" className="adm-brand">
+          <LogoMark />
+          <span className="logo-text">
+            Stack<em>loria</em>
+          </span>
+        </Link>
+        <span className="adm-brand-tag">Admin</span>
+
+        <nav className="adm-side-nav">
+          <Link href="/admin" className={navClass("dashboard")}>
+            Dashboard
           </Link>
+          <Link href="/admin/posts" className={navClass("posts")}>
+            Posts
+          </Link>
+          <Link href="/admin/posts/new" className={navClass("new")}>
+            New Post
+          </Link>
+          <Link href="/">View Site ↗</Link>
+        </nav>
 
-          <nav className="adm-nav">
-            <Link href="/admin" className={pathname === "/admin" ? "on" : ""}>
-              Posts
-            </Link>
-            <Link
-              href="/admin/posts/new"
-              className={pathname === "/admin/posts/new" ? "on" : ""}
-            >
-              New post
-            </Link>
-            <Link href="/">View site ↗</Link>
-          </nav>
-
-          <div className="adm-user">
-            <span className="adm-user-email">{email}</span>
-            <button type="button" className="adm-signout" onClick={signOut}>
-              Sign out
-            </button>
-          </div>
+        <div className="adm-side-user">
+          <span className="adm-user-email">{email}</span>
+          <button type="button" className="adm-signout" onClick={signOut}>
+            Logout
+          </button>
         </div>
-      </header>
+      </aside>
 
-      <div className="adm-main">{children}</div>
+      <div className="adm-content">
+        <div className="adm-main">{children}</div>
+      </div>
     </div>
   );
 }

@@ -17,6 +17,8 @@ imageAlt: "Creator filming with a gimbal"
 verdict: "For most creators, Vizard and Munch find hooks as reliably as Opus Clip for less money. If captions are your bottleneck, Captions (the app) wins; if you already pay for Descript, its Underlord clips make a separate subscription hard to justify."
 affiliate: true
 tall: 1
+highlights: [{"label":"Best Like-for-Like Swap","tool":"Vizard","why":"An Opus-like flow for less money, with very strong hooks and clean cuts."},{"label":"Best for Story Clips","tool":"Munch","why":"Fewer clips, better stories — the best story-shaped clips in our comparison."},{"label":"Best Captions","tool":"Captions","why":"Best-in-class captions, plus eye-contact and polish tools for phone creators."},{"label":"Best if You Already Pay","tool":"Descript (Underlord)","why":"Solid clips from the editor you may already subscribe to — no second bill."}]
+compare: {"columns":["Vizard","Munch","Captions","Ssemble"],"rows":[{"label":"Price","values":["$14.50/mo billed annually","$49/mo entry plan","$9.99/mo","$9/mo"]},{"label":"Free plan","values":["Free plan available","Free trial","Free trial","Free plan available"]},{"label":"Best for","values":["Podcasters who want an Opus-like flow for less","Coaches and educators with longer talks","Solo creators filming on a phone","Beginners clipping simple talking-head video"]},{"label":"Our rating","values":["Top pick — closest swap","Best story clips","Best captions","Budget pick"]}]}
 ---
 
 ## Why creators are shopping around

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost, getRelatedPosts, SITE_URL } from "../../../lib/posts";
 import { PostCard, Avatar } from "../../../components/Cards";
+import { CompareHighlights, ReviewSummary } from "../../../components/ReviewBlocks";
 
 export const revalidate = 60;
 
@@ -14,16 +15,16 @@ export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
   if (!post) return {};
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt,
     alternates: {
       canonical: `${SITE_URL}/posts/${post.slug}`,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: post.metaTitle || post.title,
+      description: post.metaDescription || post.excerpt,
       url: `${SITE_URL}/posts/${post.slug}`,
-      siteName: "KitStack",
+      siteName: "Stackloria",
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: post.metaTitle || post.title,
+      description: post.metaDescription || post.excerpt,
       images: [post.image],
     },
   };
@@ -59,7 +60,7 @@ export default async function PostPage({ params }) {
     },
     publisher: {
       "@type": "Organization",
-      name: "KitStack",
+      name: "Stackloria",
       url: SITE_URL,
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -109,6 +110,9 @@ export default async function PostPage({ params }) {
         <img src={post.image} alt={post.imageAlt || ""} />
       </div>
 
+      <CompareHighlights post={post} />
+      <ReviewSummary post={post} />
+
       <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
 
       {(post.score || post.verdict) && (
@@ -136,7 +140,7 @@ export default async function PostPage({ params }) {
         <div className="disclosure">
           <p className="disclosure-in">
             <strong>A quick note on links:</strong> some links in this article are affiliate links.
-            If you buy through them, KitStack may earn a commission at no extra cost to you. It
+            If you buy through them, Stackloria may earn a commission at no extra cost to you. It
             never changes a score or a verdict — read our full{" "}
             <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
           </p>

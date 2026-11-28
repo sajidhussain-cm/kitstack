@@ -4,15 +4,15 @@ import { SITE_URL } from "../../lib/posts";
 export const metadata = {
   title: "About Us",
   description:
-    "KitStack is an independent publication reviewing AI tools for video creators and freelancers, researched from official documentation, pricing pages and real-world reports.",
+    "Stackloria is an independent publication reviewing AI tools for video creators and freelancers, researched from official documentation, pricing pages and real-world reports.",
   openGraph: {
-    title: "About Us | KitStack",
+    title: "About Us | Stackloria",
     description:
       "Independent reviews and comparisons of AI tools for creators and freelancers, researched from official sources.",
     url: `${SITE_URL}/about`,
-    siteName: "KitStack",
+    siteName: "Stackloria",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Stackloria" }],
   },
 };
 
@@ -20,10 +20,10 @@ export default function AboutPage() {
   return (
     <>
       <div className="page-head">
-        <span className="kicker">About KitStack</span>
+        <span className="kicker">About Stackloria</span>
         <h1>Reviews you can check, from people who do the work</h1>
         <p>
-          KitStack is an independent publication for video creators and freelancers. We compare AI
+          Stackloria is an independent publication for video creators and freelancers. We compare AI
           tools the slow way — official documentation, pricing pages and real-world reports — and
           show our working on every page.
         </p>
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <div className="prose">
         <p>
           Most AI tool coverage is written from press releases and launch videos. We started
-          KitStack because we kept buying tools that won those roundups and lost on actual
+          Stackloria because we kept buying tools that won those roundups and lost on actual
           projects: the editor that mangled captions, the clipper that missed every hook, the
           &quot;free&quot; plan that watermarked the export at the last click.
         </p>
@@ -50,7 +50,7 @@ export default function AboutPage() {
         </p>
         <h2>How we make money</h2>
         <p>
-          Some links on KitStack are affiliate links, and the site will carry advertising. That
+          Some links on Stackloria are affiliate links, and the site will carry advertising. That
           revenue never buys a score: vendors do not see reviews before publication, cannot pay
           for placement in rankings, and are told the same thing we tell readers — the ratings are
           the ratings. Our full policy is on the{" "}

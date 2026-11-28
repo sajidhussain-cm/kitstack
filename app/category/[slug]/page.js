@@ -12,7 +12,7 @@ const DESCRIPTIONS = {
   "free-tools":
     "Free tiers judged at export time, where the watermarks hide. If a tool is listed here, the free plan is genuinely usable.",
   latest:
-    "Everything new on KitStack — reviews, comparisons, tutorials and free-tool finds, in the order we published them.",
+    "Everything new on Stackloria — reviews, comparisons, tutorials and free-tool finds, in the order we published them.",
 };
 
 export function generateStaticParams() {
@@ -26,12 +26,12 @@ export function generateMetadata({ params }) {
     title: `${cat.label} — AI Tools for Creators`,
     description: DESCRIPTIONS[params.slug],
     openGraph: {
-      title: `${cat.label} | KitStack`,
+      title: `${cat.label} | Stackloria`,
       description: DESCRIPTIONS[params.slug],
       url: `${SITE_URL}/category/${params.slug}`,
-      siteName: "KitStack",
+      siteName: "Stackloria",
       type: "website",
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Stackloria" }],
     },
   };
 }

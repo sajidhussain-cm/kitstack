@@ -18,6 +18,10 @@ score: "9.0"
 verdict: "CapCut's auto-captions are our top pick: top-tier accuracy on messy audio, strong styling, and free. Descript is right behind on raw accuracy but far better to edit in; Premiere's Speech-to-Text is the pro pick inside an existing workflow."
 affiliate: true
 tall: 4
+highlights: [{"label":"Best Overall","tool":"CapCut","why":"Top-tier accuracy on messy audio, strong styling — and completely free."},{"label":"Best for Long-Form","tool":"Descript","why":"Top-tier accuracy with by far the fastest correction workflow for long videos."},{"label":"Best Pro Pick","tool":"Premiere Pro Speech-to-Text","why":"The most consistent performer across conditions, inside the editor you already use."},{"label":"Best in a Browser","tool":"Veed","why":"The shortest path from upload to a client-ready captioned Short."}]
+compare: {"columns":["CapCut","Descript","Premiere Pro","Veed"],"rows":[{"label":"Price","values":["Free","From $16/mo billed annually","Included with Premiere Pro, $22.99/mo","Free tier · paid from $12/mo billed annually"]},{"label":"Free plan","values":["Yes — fully free","Limited free plan","No — needs a Premiere subscription","Yes — free tier"]},{"label":"Best for","values":["Short-form creators","Podcasts and long-form interviews","Editors already in Premiere","Teams working in a browser"]},{"label":"Our rating","values":["Top tier — our pick","Top tier","Strong","Strong"]}]}
+pros: ["Top-tier accuracy on noisy, real-world audio","Strong word-by-word animated caption styles","Completely free, with no watermark trick"]
+cons: ["Bulk corrections are clunkier than in Descript","Long-form caption editing is slower work","Still stumbles on product and place names — everything does"]
 ---
 
 ## Why accuracy claims are hard to judge

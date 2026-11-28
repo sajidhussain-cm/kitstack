@@ -82,6 +82,8 @@ function blankForm() {
     imageAlt: "",
     score: "",
     verdict: "",
+    metaTitle: "",
+    metaDescription: "",
     affiliate: false,
     featured: false,
     tall: "",
@@ -109,6 +111,8 @@ function formFromRow(row) {
     imageAlt: row.image_alt || "",
     score: row.score == null ? "" : String(row.score),
     verdict: row.verdict || "",
+    metaTitle: row.meta_title || "",
+    metaDescription: row.meta_description || "",
     affiliate: Boolean(row.affiliate),
     featured: Boolean(row.featured),
     tall: row.tall == null ? "" : String(row.tall),
@@ -201,6 +205,9 @@ export default function PostEditor({ mode, initialRow }) {
       image_alt: form.imageAlt.trim(),
       score: form.score.trim() === "" ? null : form.score.trim(),
       verdict: form.verdict.trim() === "" ? null : form.verdict.trim(),
+      meta_title: form.metaTitle.trim() === "" ? null : form.metaTitle.trim(),
+      meta_description:
+        form.metaDescription.trim() === "" ? null : form.metaDescription.trim(),
       affiliate: form.affiliate,
       featured: form.featured,
       tall: form.tall === "" ? null : parseInt(form.tall, 10),
@@ -231,7 +238,7 @@ export default function PostEditor({ mode, initialRow }) {
       return;
     }
 
-    router.push("/admin");
+    router.push("/admin/posts");
     router.refresh();
   }
 
@@ -251,7 +258,7 @@ export default function PostEditor({ mode, initialRow }) {
           </p>
         </div>
         <div className="adm-head-actions">
-          <Link className="btn btn-outline" href="/admin">
+          <Link className="btn btn-outline" href="/admin/posts">
             Cancel
           </Link>
           <button type="submit" className="btn btn-gold" disabled={saving}>
@@ -508,6 +515,38 @@ export default function PostEditor({ mode, initialRow }) {
           </section>
 
           <section className="adm-card">
+            <h2>SEO</h2>
+            <label className="adm-field">
+              <span>
+                Meta title{" "}
+                <em className="adm-field-note">
+                  ({form.metaTitle.length}/60 — blank = the post title)
+                </em>
+              </span>
+              <input
+                type="text"
+                value={form.metaTitle}
+                onChange={(e) => set("metaTitle", e.target.value)}
+                placeholder="The title search engines show"
+              />
+            </label>
+            <label className="adm-field">
+              <span>
+                Meta description{" "}
+                <em className="adm-field-note">
+                  ({form.metaDescription.length}/160 — blank = the excerpt)
+                </em>
+              </span>
+              <textarea
+                rows={4}
+                value={form.metaDescription}
+                onChange={(e) => set("metaDescription", e.target.value)}
+                placeholder="The summary search engines show under the title…"
+              />
+            </label>
+          </section>
+
+          <section className="adm-card">
             <h2>Score &amp; extras</h2>
             <label className="adm-field">
               <span>Score out of 10</span>
@@ -550,7 +589,7 @@ export default function PostEditor({ mode, initialRow }) {
             ? "This post will be live on the site."
             : "This post will be saved as a draft."}
         </span>
-        <Link className="btn btn-outline" href="/admin">
+        <Link className="btn btn-outline" href="/admin/posts">
           Cancel
         </Link>
         <button type="submit" className="btn btn-gold" disabled={saving}>

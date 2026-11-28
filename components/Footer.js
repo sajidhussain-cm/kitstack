@@ -10,7 +10,7 @@ export default function Footer() {
             <Link className="logo" href="/">
               <LogoMark />
               <span className="logo-text">
-                Kit<em>Stack</em>
+                Stack<em>loria</em>
               </span>
             </Link>
             <p className="foot-about">
@@ -72,7 +72,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bar">
-          <span>© 2026 KitStack. All rights reserved.</span>
+          <span>© 2026 Stackloria. All rights reserved.</span>
           <span>Some links are affiliate links — they never change our scores.</span>
           <span className="right">Made for creators, by creators.</span>
         </div>

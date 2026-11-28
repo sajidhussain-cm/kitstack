@@ -30,7 +30,7 @@ export default function Header() {
         <Link className="logo" href="/">
           <LogoMark />
           <span className="logo-text">
-            Kit<em>Stack</em>
+            Stack<em>loria</em>
           </span>
         </Link>
         <nav className="main-nav">

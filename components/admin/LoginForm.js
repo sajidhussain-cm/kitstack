@@ -44,7 +44,7 @@ export default function LoginForm() {
       <div className="adm-login-brand">
         <LogoMark />
         <span className="logo-text">
-          Kit<em>Stack</em>
+          Stack<em>loria</em>
         </span>
       </div>
       <h1>Admin sign in</h1>
