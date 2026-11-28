@@ -5,29 +5,29 @@ import NewsletterBox from "../components/NewsletterBox";
 
 const LATEST_UPDATES = [
   {
-    title: "Descript's AI co-editor: our first hands-on test",
-    when: "2 hours ago",
+    title: "Descript's AI co-editor, explained",
+    when: "Review · Nov 2026",
     image: "/img/editing-timeline.jpg",
     alt: "Editing timeline",
     slug: "descript-revisited",
   },
   {
-    title: "CapCut just made auto-captions free again — what changed",
-    when: "5 hours ago",
+    title: "6 caption tools compared: which need the least fixing?",
+    when: "Review · Nov 2026",
     image: "/img/phone-setup.jpg",
     alt: "Phone setup",
     slug: "ai-caption-tools-ranked-by-accuracy",
   },
   {
-    title: "Runway Gen-4.5 is out: is the upgrade worth it?",
-    when: "Yesterday",
+    title: "Runway Gen-4 tutorial: your first AI B-roll, step by step",
+    when: "Tutorial · Nov 2026",
     image: "/img/gear-flatlay.jpg",
     alt: "Camera gear",
     slug: "runway-gen-4-tutorial",
   },
   {
-    title: "Ideogram 3.0 for thumbnails: first impressions",
-    when: "Yesterday",
+    title: "9 free thumbnail tools that don't watermark your work",
+    when: "Guide · Nov 2026",
     image: "/img/tablet-sketch.jpg",
     alt: "Tablet sketching",
     slug: "free-ai-thumbnail-tools-no-watermark",
@@ -35,11 +35,11 @@ const LATEST_UPDATES = [
 ];
 
 const TOP5 = [
-  { title: "We Tested 7 AI Video Editors on Real Client Work", reads: "52.1k reads", slug: "we-tested-7-ai-video-editors" },
-  { title: "ElevenLabs vs Murf: the blind voice test", reads: "44.7k reads", slug: "elevenlabs-vs-murf" },
-  { title: "9 free thumbnail tools, zero watermarks", reads: "38.3k reads", slug: "free-ai-thumbnail-tools-no-watermark" },
-  { title: "Caption tools ranked by real accuracy", reads: "31.5k reads", slug: "ai-caption-tools-ranked-by-accuracy" },
-  { title: "ChatGPT vs Claude for video scripts", reads: "27.9k reads", slug: "chatgpt-vs-claude-video-scripts" },
+  { title: "7 AI video editors compared", reads: "Editor's pick", slug: "we-tested-7-ai-video-editors" },
+  { title: "ElevenLabs vs Murf: which voice sounds human?", reads: "Comparison", slug: "elevenlabs-vs-murf" },
+  { title: "9 free thumbnail tools, zero watermarks", reads: "Free tools guide", slug: "free-ai-thumbnail-tools-no-watermark" },
+  { title: "Caption tools ranked: which need the least fixing?", reads: "Review", slug: "ai-caption-tools-ranked-by-accuracy" },
+  { title: "ChatGPT vs Claude for video scripts", reads: "Comparison", slug: "chatgpt-vs-claude-video-scripts" },
 ];
 
 const TAGS = [
@@ -77,9 +77,9 @@ export default async function HomePage() {
           <p>{featured.excerpt}</p>
           <div className="hero-cta">
             <Link className="btn btn-gold" href={`/posts/${featured.slug}`}>
-              Read the full test →
+              Read the full comparison →
             </Link>
-            <span className="note">Winner scored 9.2 / 10 · Prices checked Nov 2026</span>
+            <span className="note">Our rating: 9.2 / 10 for the winner · Prices checked Nov 2026</span>
           </div>
           <div className="meta">
             <Avatar post={featured} />
@@ -99,22 +99,22 @@ export default async function HomePage() {
           <div className="step">
             <span className="num">01</span>
             <div>
-              <h4>We buy every tool</h4>
-              <p>No review units, no sponsored placements. If a tool is on this site, we paid for it.</p>
+              <h4>We research every tool</h4>
+              <p>Official documentation, pricing pages and changelogs — checked directly, never copied from a press release.</p>
             </div>
           </div>
           <div className="step">
             <span className="num">02</span>
             <div>
-              <h4>We test on real jobs</h4>
-              <p>Paid client work with real deadlines — not the polished demos from launch videos.</p>
+              <h4>We compare on real workflows</h4>
+              <p>The jobs creators actually do — rough cuts, captions, voice-over, clips — not the polished demos from launch videos.</p>
             </div>
           </div>
           <div className="step">
             <span className="num">03</span>
             <div>
-              <h4>We publish the numbers</h4>
-              <p>Timings, error counts and scores, all on the page. Vendors don&apos;t get to preview verdicts.</p>
+              <h4>We show our working</h4>
+              <p>Pros, cons, prices and our editorial rating, all on the page. Vendors don&apos;t get to preview verdicts.</p>
             </div>
           </div>
         </div>
@@ -124,7 +124,7 @@ export default async function HomePage() {
           <div className="section-head">
             <div>
               <span className="kicker">Start here</span>
-              <h2>Most-read guides this week</h2>
+              <h2>Essential guides</h2>
             </div>
             <Link href="/category/latest">All guides →</Link>
           </div>
@@ -193,7 +193,7 @@ export default async function HomePage() {
             </div>
 
             <div className="rail-box">
-              <h4>Top 5 this week</h4>
+              <h4>Editor's picks</h4>
               {TOP5.map((item, idx) => (
                 <div className="rank-item" key={item.slug}>
                   <span className="rk">{idx + 1}</span>

@@ -4,13 +4,13 @@ import { PostCard } from "../../../components/Cards";
 
 const DESCRIPTIONS = {
   reviews:
-    "Every review starts the same way: we buy the tool, put it on a real client job, and publish the timings. No review units, no sponsored scores.",
+    "Every review starts the same way: official documentation, published pricing and real-world reports, weighed into an honest editorial rating. No sponsored scores.",
   comparisons:
-    "Head-to-head tests with the same footage, the same scripts and the same deadlines — so the only variable is the tool.",
+    "Head-to-head comparisons on the same jobs, the same criteria and the same pricing checks — so the only variable is the tool.",
   tutorials:
-    "Step-by-step workflows from the jobs we actually ship: B-roll, clipping, repurposing and the business of freelance video work.",
+    "Step-by-step workflows for the jobs creators actually ship: B-roll, clipping, repurposing and the business of freelance video work.",
   "free-tools":
-    "Free tiers checked at export time, where the watermarks hide. If a tool is listed here, the free plan is genuinely usable.",
+    "Free tiers judged at export time, where the watermarks hide. If a tool is listed here, the free plan is genuinely usable.",
   latest:
     "Everything new on KitStack — reviews, comparisons, tutorials and free-tool finds, in the order we published them.",
 };

@@ -4,11 +4,11 @@ import { SITE_URL } from "../../lib/posts";
 export const metadata = {
   title: "About Us",
   description:
-    "KitStack is an independent publication reviewing AI tools for video creators and freelancers. We buy every tool and test it on real client work.",
+    "KitStack is an independent publication reviewing AI tools for video creators and freelancers, researched from official documentation, pricing pages and real-world reports.",
   openGraph: {
     title: "About Us | KitStack",
     description:
-      "Independent, hands-on reviews of AI tools for creators and freelancers. Bought with our own money, tested on real client work.",
+      "Independent reviews and comparisons of AI tools for creators and freelancers, researched from official sources.",
     url: `${SITE_URL}/about`,
     siteName: "KitStack",
     type: "website",
@@ -23,9 +23,9 @@ export default function AboutPage() {
         <span className="kicker">About KitStack</span>
         <h1>Reviews you can check, from people who do the work</h1>
         <p>
-          KitStack is an independent publication for video creators and freelancers. We test AI
-          tools the slow way — on paid client jobs, against real deadlines — and publish everything
-          we measure.
+          KitStack is an independent publication for video creators and freelancers. We compare AI
+          tools the slow way — official documentation, pricing pages and real-world reports — and
+          show our working on every page.
         </p>
       </div>
 
@@ -37,10 +37,10 @@ export default function AboutPage() {
           &quot;free&quot; plan that watermarked the export at the last click.
         </p>
         <p>
-          So we review the way we would want to be reviewed. Every tool on this site was bought
-          with our own money. Every score comes from timed tests on real work — client edits,
-          podcast episodes, Shorts pipelines — and we publish the numbers behind the verdict:
-          timings, error counts, export quality and the price on the day we checked it.
+          So we review the way we would want to be reviewed. Every rating on this site is an
+          editorial judgement built from the tool's documented features, its published pricing,
+          and what working creators consistently report — and we show the reasoning behind the
+          verdict, including the price on the day we checked it.
         </p>
         <h2>Who we write for</h2>
         <p>
@@ -52,8 +52,8 @@ export default function AboutPage() {
         <p>
           Some links on KitStack are affiliate links, and the site will carry advertising. That
           revenue never buys a score: vendors do not see reviews before publication, cannot pay
-          for placement in rankings, and are told the same thing we tell readers — the numbers are
-          the numbers. Our full policy is on the{" "}
+          for placement in rankings, and are told the same thing we tell readers — the ratings are
+          the ratings. Our full policy is on the{" "}
           <Link href="/affiliate-disclosure">affiliate disclosure</Link> page.
         </p>
       </div>
@@ -62,22 +62,22 @@ export default function AboutPage() {
         <div className="step">
           <span className="num">01</span>
           <div>
-            <h4>We buy every tool</h4>
-            <p>No review units, no sponsored placements. If a tool is on this site, we paid for it — at the same price you would.</p>
+            <h4>We research every tool</h4>
+            <p>Official documentation, pricing pages and changelogs — checked directly, never copied from a press release or a vendor's summary.</p>
           </div>
         </div>
         <div className="step">
           <span className="num">02</span>
           <div>
-            <h4>We test on real jobs</h4>
-            <p>Paid client work with real deadlines — messy audio, picky clients and all — not the polished demos from launch videos.</p>
+            <h4>We compare on real workflows</h4>
+            <p>The jobs creators actually do — messy audio, tight deadlines and all — not the polished demos from launch videos.</p>
           </div>
         </div>
         <div className="step">
           <span className="num">03</span>
           <div>
-            <h4>We publish the numbers</h4>
-            <p>Timings, error counts and scores, all on the page. When a tool improves or a price changes, we re-test and say so.</p>
+            <h4>We show our working</h4>
+            <p>Pros, cons, prices and our editorial rating, all on the page. When a tool improves or a price changes, we update the page and say so.</p>
           </div>
         </div>
       </div>

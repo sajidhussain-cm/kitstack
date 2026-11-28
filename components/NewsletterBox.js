@@ -8,8 +8,8 @@ export default function NewsletterBox() {
     <div className="rail-box news-box" id="newsletter">
       <h4>The Sunday Toolkit</h4>
       <p>
-        One email a week: the 3 best AI tools we tested, what they cost, and whether they&apos;re
-        worth it. Read by 24,000+ creators.
+        One email a week: the 3 best AI tools we compared, what they cost, and whether they&apos;re
+        worth it. New comparisons and rankings every week.
       </p>
       {done ? (
         <p className="news-done">You&apos;re in — see you on Sunday morning.</p>

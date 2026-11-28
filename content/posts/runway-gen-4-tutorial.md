@@ -4,11 +4,11 @@ slug: "runway-gen-4-tutorial"
 category: "tutorials"
 categoryLabel: "Tutorial"
 chip: "tut"
-excerpt: "From a blank prompt to a usable 10-second clip: the exact settings, prompt structure and fixes we use for client-safe AI B-roll."
-author: "Sam Ortiz"
-authorRole: "Contributor"
-initials: "SO"
-avatarColor: "#6d5bd0"
+excerpt: "From a blank prompt to a usable 10-second clip: the settings, prompt structure and fixes that make AI B-roll safe to use in a real edit."
+author: "Sajid Hussain"
+authorRole: "Founder & Editor"
+initials: "SH"
+avatarColor: "#b97a1d"
 date: "2026-11-20"
 displayDate: "Nov 20, 2026"
 readTime: "13 min read"
@@ -23,7 +23,7 @@ B-roll is the cutaway footage that covers a voiceover, hides a jump cut, or sets
 
 That gap is where Runway Gen-4 earns its place. You describe a shot, or upload a still photo and describe how it should move, and Gen-4 generates a short video clip, usually 5 or 10 seconds long. Used well, nobody watching the finished edit pauses to ask where the cutaway came from. Used badly, it produces the warped, dreamlike footage that makes viewers distrust everything else on screen.
 
-This tutorial walks through the exact workflow we use for client work: choosing the right generation mode, writing prompts that survive contact with reality, picking usable takes, fixing the common failures, and grading the result so it sits naturally inside a real edit. No hype, no gallery of cherry-picked demos — just the process, including the parts where Gen-4 falls short and a camera wins.
+This tutorial walks through a workflow built for real client work: choosing the right generation mode, writing prompts that survive contact with reality, picking usable takes, fixing the common failures, and grading the result so it sits naturally inside a real edit. No hype, no gallery of cherry-picked demos — just the process, including the parts where Gen-4 falls short and a camera wins.
 
 ## What Gen-4 Is Good At — and Bad At
 

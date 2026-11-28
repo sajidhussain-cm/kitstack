@@ -56,7 +56,7 @@ export default function Header() {
         <div className="container">
           <span className="tlabel">TRENDING NOW</span>
           <span>
-            <b>Descript&apos;s new AI co-editor</b> — our first test
+            <b>Descript&apos;s new AI co-editor</b> — what changed
           </span>
           <span className="sep">•</span>
           <span>
@@ -64,7 +64,7 @@ export default function Header() {
           </span>
           <span className="sep">•</span>
           <span>
-            Caption accuracy chart <b>updated for Nov 2026</b>
+            Caption tools compared <b>for Nov 2026</b>
           </span>
           <span className="sep">•</span>
           <span>

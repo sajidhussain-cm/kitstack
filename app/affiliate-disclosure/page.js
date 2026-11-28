@@ -34,11 +34,11 @@ export default function AffiliateDisclosurePage() {
         <ul>
           <li>
             <strong>Scores come first, links second.</strong> Every verdict and score is decided
-            from our tests before any affiliate link is added to the page.
+            from our research and editorial judgement before any affiliate link is added to the page.
           </li>
           <li>
-            <strong>We buy what we review.</strong> Tools are purchased with our own money. We do
-            not accept free licences in exchange for coverage.
+            <strong>No paid coverage.</strong> We do not accept payment or free licences in exchange
+            for a review, a score, or a place in a ranking.
           </li>
           <li>
             <strong>No paid placement.</strong> A vendor cannot pay to appear in a ranking, to move

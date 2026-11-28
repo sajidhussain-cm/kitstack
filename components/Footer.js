@@ -14,8 +14,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="foot-about">
-              Independent, hands-on reviews of AI tools for video creators and freelancers. Every
-              tool is bought with our own money and tested on real client work.
+              Independent reviews and comparisons of AI tools for video creators and freelancers,
+              researched from official documentation, pricing pages and real-world reports.
             </p>
             <div className="socials">
               <span aria-label="X">
@@ -56,7 +56,7 @@ export default function Footer() {
             <h5>Company</h5>
             <ul>
               <li><Link href="/about">About us</Link></li>
-              <li><Link href="/about#how-we-test">How we test</Link></li>
+              <li><Link href="/about#how-we-test">How we compare</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
               <li><Link href="/affiliate-disclosure">Affiliate Disclosure</Link></li>
@@ -64,7 +64,7 @@ export default function Footer() {
           </div>
           <div className="foot-news">
             <h5>Get the Sunday Toolkit</h5>
-            <p>The week&apos;s best-tested AI tools for creators — in your inbox every Sunday morning.</p>
+            <p>The week&apos;s best AI tools for creators, compared — in your inbox every Sunday morning.</p>
             <form className="row" action="/#newsletter">
               <input type="email" placeholder="Email address" aria-label="Email address" />
               <button type="submit">Join</button>

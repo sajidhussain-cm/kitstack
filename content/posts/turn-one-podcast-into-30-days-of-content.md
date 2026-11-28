@@ -4,11 +4,11 @@ slug: "turn-one-podcast-into-30-days-of-content"
 category: "tutorials"
 categoryLabel: "Tutorial"
 chip: "tut"
-excerpt: "Clips, quotes, captions, a newsletter and a post — from a single recording. The exact stack, in order, with timings."
-author: "Priya Nair"
-authorRole: "Contributor"
-initials: "PN"
-avatarColor: "#d6336c"
+excerpt: "Clips, quotes, captions, a newsletter and a post — from a single recording. The stack, in order, with typical timings."
+author: "Sajid Hussain"
+authorRole: "Founder & Editor"
+initials: "SH"
+avatarColor: "#b97a1d"
 date: "2026-11-19"
 displayDate: "Nov 19, 2026"
 readTime: "12 min read"
@@ -21,9 +21,9 @@ affiliate: true
 
 Most podcasters we know have the same problem, and it is not ideas. They record a strong 45-minute episode, publish it, post once about it, and then watch it disappear — while the episode itself contained a dozen moments that could each have carried a post, a clip, or an email.
 
-This is the workflow we run on our own show to turn a single episode into roughly 30 days of content. It is not a promise that one recording magically becomes a month of marketing. It is a system: eight steps, in a fixed order, where AI tools do the heavy extraction work and a human makes every judgement call that affects quality or accuracy.
+This is a workflow for turning a single episode into roughly 30 days of content. It is not a promise that one recording magically becomes a month of marketing. It is a system: eight steps, in a fixed order, where AI tools do the heavy extraction work and a human makes every judgement call that affects quality or accuracy.
 
-Done manually, this used to take us the better part of two days per episode. With the workflow below, the same output takes about three hours of human time, spread across two sittings. Here is exactly how, including the parts we refuse to automate.
+Done manually, this can take the better part of two days per episode. With the workflow below, the human time drops to roughly three hours, spread across two sittings. Here is exactly how, including the parts we refuse to automate.
 
 ## Before You Start: Record for Repurposing
 
@@ -46,17 +46,17 @@ Upload the finished episode audio to Descript and generate the transcript. This 
 
 With the transcript in front of you, ask your AI assistant to surface candidates — we use a chat assistant with the full transcript pasted in — with a specific brief: the five strongest standalone moments under 90 seconds, three quotable lines under 25 words, and any story with a clear beginning and end.
 
-Treat the results as a shortlist, not a decision. In our testing the assistant reliably finds about 80% of the moments we would have picked and always surfaces one or two we had missed. It also always suggests one moment that sounds great in text and dies on audio. You choose. That is the job.
+Treat the results as a shortlist, not a decision. Expect the assistant to find most of the moments you would have picked, surface one or two you had missed — and suggest at least one moment that sounds great in text and dies on audio. You choose. That is the job.
 
 ### Step 3: Cut the Clips (45 Minutes)
 
 Cut five clips from your shortlist: three vertical Shorts/Reels/TikToks and two square or landscape cuts for feeds that reward them. Descript's compositions or a dedicated clipping tool both work; the tool matters less than the discipline of cutting at sentence boundaries and adding a one-line context opener when a clip starts mid-conversation.
 
-**Honest note:** automated clipping tools that promise to find and cut viral moments with no input produced, in our tests, clips that were technically correct and editorially empty. Finding moments is a judgement. Cutting them is a task. Automate the task.
+**Honest note:** automated clipping tools that promise to find and cut viral moments with no input tend to produce clips that are technically correct and editorially empty. Finding moments is a judgement. Cutting them is a task. Automate the task.
 
 ### Step 4: Caption Every Clip (20 Minutes)
 
-Caption every video clip before it goes anywhere — burned-in captions for social platforms, styled consistently with your show's preset. Based on our accuracy testing, CapCut's auto-captions or Descript's own captions both perform well; what matters is the checking pass. Read the captions against the audio once. Names, numbers, and the final line of each clip are where errors hide.
+Caption every video clip before it goes anywhere — burned-in captions for social platforms, styled consistently with your show's preset. Based on our caption comparison, CapCut's auto-captions or Descript's own captions both perform well; what matters is the checking pass. Read the captions against the audio once. Names, numbers, and the final line of each clip are where errors hide.
 
 ### Step 5: Make the Quote Cards (15 Minutes)
 
@@ -96,7 +96,7 @@ Scheduling in one batch is what makes this a system instead of a daily obligatio
 | Scheduling | 1 hour | 20 min |
 | **Total** | **~18 hours** | **~3 hours** |
 
-These are our real timings from the last three episodes, not best-case marketing numbers. Your first run will be slower — building templates and presets is a one-time cost hidden inside episode one.
+These are typical timings for a practised run, not best-case marketing numbers. Your first run will be slower — building templates and presets is a one-time cost hidden inside episode one.
 
 ## Quality Control: What a Human Must Still Check
 
@@ -109,7 +109,7 @@ These are our real timings from the last three episodes, not best-case marketing
 
 ## What 30 Days Actually Looks Like
 
-From one 45-minute episode, our standard output is:
+From one 45-minute episode, the standard output is:
 
 - **5 video clips** — three vertical, two landscape/square, posted across the month
 - **3 quote cards** — one per week, filling non-video days

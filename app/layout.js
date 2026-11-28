@@ -10,11 +10,11 @@ export const metadata = {
     template: "%s | KitStack",
   },
   description:
-    "Independent, hands-on reviews of AI tools for video creators and freelancers. Every tool is bought with our own money and tested on real client work — timings, error counts and scores published.",
+    "Independent reviews and comparisons of AI tools for video creators and freelancers — researched from official documentation, pricing pages and real-world reports, with our editorial ratings in the open.",
   openGraph: {
     title: "KitStack — AI Tool News, Tests & Rankings for Creators",
     description:
-      "Hands-on AI tool reviews, comparisons and tutorials for creators and freelancers. Tested on real client work, scored in the open.",
+      "AI tool reviews, comparisons and tutorials for creators and freelancers. Researched from official sources, rated in the open.",
     url: `${SITE_URL}/`,
     siteName: "KitStack",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "KitStack — AI tools for creators, tested on real work",
+        alt: "KitStack — AI tools for creators, compared honestly",
       },
     ],
   },
@@ -31,7 +31,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "KitStack — AI Tool News, Tests & Rankings for Creators",
     description:
-      "Hands-on AI tool reviews, comparisons and tutorials for creators and freelancers.",
+      "AI tool reviews, comparisons and tutorials for creators and freelancers.",
     images: ["/og.jpg"],
   },
 };

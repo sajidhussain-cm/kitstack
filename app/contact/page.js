@@ -29,13 +29,13 @@ export default function ContactPage() {
 
       <div className="prose">
         <p>
-          <strong>Corrections and tips:</strong> if a tool has changed since our test — new price,
+          <strong>Corrections and tips:</strong> if a tool has changed since our review — new price,
           new plan, new feature — tell us and we will re-check it. Reader corrections are credited
           on the article.
         </p>
         <p>
           <strong>Review requests:</strong> we read every suggestion, but we only review tools we
-          can buy and test on real work. Sending a request does not buy a review, a score or a
+          can research properly — official sources, pricing and real-world reports. Sending a request does not buy a review, a score or a
           publication date.
         </p>
         <p>

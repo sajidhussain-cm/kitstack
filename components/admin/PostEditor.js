@@ -270,7 +270,7 @@ export default function PostEditor({ mode, initialRow }) {
               type="text"
               value={form.title}
               onChange={(e) => onTitleChange(e.target.value)}
-              placeholder="We Tested 7 AI Video Editors on Real Client Work"
+              placeholder="7 AI Video Editors Compared: Which One Fits Your Workflow?"
               required
             />
           </label>
@@ -465,7 +465,7 @@ export default function PostEditor({ mode, initialRow }) {
                 type="text"
                 value={form.author}
                 onChange={(e) => set("author", e.target.value)}
-                placeholder="Maya Chen"
+                placeholder="Sajid Hussain"
               />
             </label>
             <label className="adm-field">
@@ -474,7 +474,7 @@ export default function PostEditor({ mode, initialRow }) {
                 type="text"
                 value={form.authorRole}
                 onChange={(e) => set("authorRole", e.target.value)}
-                placeholder="Senior Editor"
+                placeholder="Founder & Editor"
               />
             </label>
             <div className="adm-field-row">

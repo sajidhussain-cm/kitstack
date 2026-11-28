@@ -16,6 +16,9 @@ export async function generateMetadata({ params }) {
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `${SITE_URL}/posts/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -40,8 +43,52 @@ export default async function PostPage({ params }) {
   if (!post) notFound();
   const related = await getRelatedPosts(post, 3);
 
+  const url = `${SITE_URL}/posts/${post.slug}`;
+  const imageUrl = post.image?.startsWith("http") ? post.image : `${SITE_URL}${post.image}`;
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: imageUrl,
+    datePublished: post.date,
+    author: {
+      "@type": "Person",
+      name: "Sajid Hussain",
+      jobTitle: "Founder & Editor",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "KitStack",
+      url: SITE_URL,
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: post.categoryLabel,
+        item: `${SITE_URL}/category/${post.category}`,
+      },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="article-head">
         <span className={`chip ${post.chip}`}>{post.categoryLabel}</span>
         <h1>{post.title}</h1>
@@ -69,6 +116,7 @@ export default async function PostPage({ params }) {
           <div className="verdict-in">
             {post.score && (
               <div className="verdict-score">
+                <div className="of">Our rating</div>
                 <div className="score">{post.score}</div>
                 <div className="of">out of 10</div>
               </div>
@@ -77,7 +125,7 @@ export default async function PostPage({ params }) {
               <h3>Our verdict</h3>
               <p>{post.verdict}</p>
               <p style={{ marginTop: 8, fontSize: 13, fontWeight: 700 }}>
-                Prices checked Nov 2026 · Scores are never sponsored
+                Prices checked Nov 2026 · Editorial ratings — never sponsored
               </p>
             </div>
           </div>
