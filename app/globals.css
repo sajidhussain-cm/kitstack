@@ -216,3 +216,123 @@ footer li a:hover{color:#fff}
   .ticker .container span:not(.tlabel):not(.sep){display:none}
   .ticker .container span:nth-of-type(2){display:inline}
 }
+
+/* ================= admin panel =================
+   Shown only under /admin. When the admin is open, the public site
+   header and footer are hidden so the panel has the full screen. */
+body.adm-mode .site-header,
+body.adm-mode footer{display:none}
+body.adm-mode{background:var(--bg-soft)}
+
+.adm-shell{min-height:100vh;display:flex;flex-direction:column}
+.adm-main{width:100%;max-width:1180px;margin:0 auto;padding:34px 24px 70px;flex:1}
+.adm-loading{color:var(--muted);font-size:15px;padding:30px 0}
+
+/* ---------- admin top bar ---------- */
+.adm-topbar{background:var(--ink);color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:50}
+.adm-topbar-in{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:30px}
+.adm-brand{display:flex;align-items:center;gap:10px;flex:none}
+.adm-brand .logo-text{font-size:22px}
+.adm-brand-tag{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;background:var(--gold);color:#221503;padding:4px 9px;border-radius:6px;margin-left:4px}
+.adm-nav{display:flex;gap:6px}
+.adm-nav a{font-size:14.5px;font-weight:700;color:#c3cbdd;padding:8px 13px;border-radius:9px}
+.adm-nav a:hover{color:#fff;background:#182238}
+.adm-nav a.on{color:#fff;background:#182238;box-shadow:inset 0 -3px 0 var(--gold)}
+.adm-user{margin-left:auto;display:flex;align-items:center;gap:14px}
+.adm-user-email{font-size:13.5px;color:#aeb8cf;font-weight:600}
+.adm-signout{background:transparent;border:1.5px solid #333f5c;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;padding:8px 15px;border-radius:999px;cursor:pointer}
+.adm-signout:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- admin headings, notices ---------- */
+.adm-page-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.adm-page-head h1{font-size:29px;font-weight:900;letter-spacing:-.5px}
+.adm-page-sub{font-size:14px;color:var(--muted);margin-top:4px;font-weight:600}
+.adm-head-actions{margin-left:auto;display:flex;gap:10px}
+.adm-banner{border-radius:12px;padding:13px 16px;font-size:14.5px;font-weight:600;margin-bottom:20px}
+.adm-error{background:#fdeeea;border:1.5px solid var(--coral);color:#8c2716}
+.adm-success{background:#e9f7f1;border:1.5px solid var(--teal);color:#0b5c4c}
+.adm-footnote{font-size:13px;color:var(--muted);margin-top:16px;font-weight:600}
+.adm-notice{max-width:640px;margin:60px auto;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:36px 38px}
+.adm-notice h1{font-size:24px;font-weight:900;margin-bottom:12px}
+.adm-notice p{color:var(--ink-soft);font-size:15.5px;margin-bottom:22px}
+.adm-empty{background:#fff;border:1.5px dashed #c6cddc;border-radius:18px;padding:44px 38px;text-align:center}
+.adm-empty h2{font-size:21px;font-weight:900;margin-bottom:8px}
+.adm-empty p{color:var(--ink-soft);font-size:15px;margin-bottom:20px}
+
+/* ---------- posts table ---------- */
+.adm-table-wrap{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;overflow-x:auto}
+.adm-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+.adm-table th{font-size:11.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 18px;border-bottom:1.5px solid var(--line);background:var(--bg-soft)}
+.adm-table td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-table tbody tr:last-child td{border-bottom:none}
+.adm-table tbody tr:hover{background:#fafbfd}
+.adm-title-cell{font-weight:700;max-width:430px}
+.adm-title-cell a:hover{color:var(--gold-dark);text-decoration:underline;text-underline-offset:3px}
+.adm-star{display:inline-block;font-size:11.5px;font-weight:800;color:var(--gold-dark);background:#fdf3e0;border:1px solid #f0dcb2;padding:2px 8px;border-radius:999px;margin-left:9px;vertical-align:2px}
+.adm-date-cell{color:var(--ink-soft);white-space:nowrap;font-weight:600}
+.adm-badge{font-size:11.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.adm-badge.pub{background:#e9f7f1;color:#0b5c4c}
+.adm-badge.draft{background:#fdf3e0;color:#8a5c0e}
+.adm-actions-col{text-align:right}
+.adm-actions-cell{text-align:right;white-space:nowrap}
+.adm-actions-cell a{font-weight:800;color:var(--sky);margin-left:16px;font-size:14px}
+.adm-actions-cell a:first-child{margin-left:0}
+.adm-delete{background:none;border:none;font-family:inherit;font-weight:800;color:var(--coral);font-size:14px;cursor:pointer;margin-left:16px;padding:0}
+.adm-delete:disabled{opacity:.5;cursor:wait}
+
+/* ---------- forms ---------- */
+.adm-form{display:flex;flex-direction:column}
+.adm-field{display:block;margin-bottom:17px}
+.adm-field>span{display:block;font-size:12px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+.adm-field .adm-field-note{text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);font-style:normal}
+.adm-field input[type="text"],
+.adm-field input[type="email"],
+.adm-field input[type="password"],
+.adm-field input[type="date"],
+.adm-field input[type="number"],
+.adm-field select,
+.adm-field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
+.adm-field textarea{resize:vertical;line-height:1.55}
+.adm-field input:focus,.adm-field select:focus,.adm-field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,163,61,.22)}
+.adm-field-row{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.adm-slug-input{display:flex;align-items:stretch}
+.adm-slug-prefix{display:flex;align-items:center;background:var(--bg-soft);border:1.5px solid var(--line);border-right:none;border-radius:11px 0 0 11px;padding:0 11px;font-size:14px;color:var(--muted);font-weight:700}
+.adm-slug-input input{border-radius:0 11px 11px 0 !important}
+.adm-color-input{display:flex;gap:9px;align-items:center}
+.adm-color-input input[type="color"]{width:44px;height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:3px;cursor:pointer;flex:none}
+.adm-help{font-size:13px;color:var(--muted);line-height:1.5;margin:-4px 0 15px;font-weight:600}
+.adm-toggle{display:flex;gap:11px;align-items:flex-start;margin-bottom:15px;cursor:pointer}
+.adm-toggle input{width:19px;height:19px;margin-top:2px;accent-color:var(--gold-dark);flex:none;cursor:pointer}
+.adm-toggle strong{display:block;font-size:14.5px}
+.adm-toggle small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px}
+
+/* ---------- editor layout ---------- */
+.adm-editor-grid{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.adm-editor-main{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:26px 28px 10px}
+.adm-editor-main .adm-field>span{color:var(--gold-dark)}
+.adm-body-input{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace !important;font-size:14px !important;line-height:1.6 !important}
+.adm-editor-side{display:flex;flex-direction:column;gap:20px}
+.adm-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px 20px 6px}
+.adm-card h2{font-size:12.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);padding-bottom:11px;border-bottom:2px solid var(--gold);margin-bottom:16px}
+.adm-image-preview{width:100%;height:130px;object-fit:cover;border-radius:10px;margin:-2px 0 15px;border:1px solid var(--line)}
+.adm-savebar{position:sticky;bottom:0;margin-top:26px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 -6px 24px rgba(16,24,46,.07)}
+.adm-savebar-note{font-size:13.5px;color:var(--muted);font-weight:700;margin-right:auto}
+
+/* ---------- login ---------- */
+.adm-login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 20px;background:var(--ink-deep)}
+.adm-login-card{background:#fff;border-radius:20px;padding:38px 40px 30px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.adm-login-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.adm-login-brand .logo-text{color:var(--ink)}
+.adm-login-card h1{font-size:23px;font-weight:900;letter-spacing:-.3px;margin-bottom:6px}
+.adm-login-sub{font-size:14.5px;color:var(--ink-soft);margin-bottom:20px;line-height:1.55}
+.adm-login-card .adm-error{border-radius:10px;padding:11px 13px;font-size:14px;font-weight:600;margin-bottom:15px}
+.adm-login-btn{width:100%;justify-content:center;margin-top:4px}
+.adm-login-back{display:inline-block;margin-top:20px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.adm-login-back:hover{color:var(--gold-dark)}
+
+@media (max-width:900px){
+  .adm-editor-grid{grid-template-columns:1fr}
+  .adm-topbar-in{gap:16px}
+  .adm-user-email{display:none}
+  .adm-nav a{padding:8px 9px}
+}

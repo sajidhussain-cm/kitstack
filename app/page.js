@@ -56,10 +56,12 @@ const FILTERS = [
   { label: "Alternatives", href: "/category/comparisons" },
 ];
 
-export default function HomePage() {
-  const featured = getFeaturedPost();
-  const tall = getTallPosts();
-  const grid = getAllPosts().filter((p) => p.slug !== featured.slug).slice(0, 6);
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const featured = await getFeaturedPost();
+  const tall = await getTallPosts();
+  const grid = (await getAllPosts()).filter((p) => p.slug !== featured.slug).slice(0, 6);
 
   return (
     <>

@@ -36,10 +36,12 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function CategoryPage({ params }) {
+export const revalidate = 60;
+
+export default async function CategoryPage({ params }) {
   const cat = CATEGORIES[params.slug];
   if (!cat) notFound();
-  const posts = getCategoryPosts(params.slug);
+  const posts = await getCategoryPosts(params.slug);
 
   return (
     <div className="container">

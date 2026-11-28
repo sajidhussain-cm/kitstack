@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { getAllPosts, getPost, getRelatedPosts, SITE_URL } from "../../../lib/posts";
 import { PostCard, Avatar } from "../../../components/Cards";
 
-export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const post = getPost(params.slug);
+export async function generateMetadata({ params }) {
+  const post = await getPost(params.slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -32,10 +35,10 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function PostPage({ params }) {
-  const post = getPost(params.slug);
+export default async function PostPage({ params }) {
+  const post = await getPost(params.slug);
   if (!post) notFound();
-  const related = getRelatedPosts(post, 3);
+  const related = await getRelatedPosts(post, 3);
 
   return (
     <article>

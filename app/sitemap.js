@@ -1,6 +1,8 @@
 import { CATEGORIES, getAllPosts, SITE_URL } from "../lib/posts";
 
-export default function sitemap() {
+export const revalidate = 3600;
+
+export default async function sitemap() {
   const now = new Date();
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
@@ -15,7 +17,7 @@ export default function sitemap() {
     changeFrequency: "weekly",
     priority: 0.8,
   }));
-  const postRoutes = getAllPosts().map((post) => ({
+  const postRoutes = (await getAllPosts()).map((post) => ({
     url: `${SITE_URL}/posts/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly",

@@ -3,3 +3,7 @@ node_modules/
 out/
 .DS_Store
 *.log
+
+# local environment variables (Supabase keys live in Vercel, not in git)
+.env*.local
+.env
