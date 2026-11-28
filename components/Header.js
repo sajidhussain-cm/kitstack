@@ -7,11 +7,21 @@ import { NAV } from "../lib/site";
 export function LogoMark() {
   return (
     <span className="logo-mark">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <svg width="21" height="21" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path
-          d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z"
-          fill="#ffffff"
+          d="M32 11a13.5 13.5 0 0 1 7.9 24.5c-1.6 1.2-2.9 2.8-2.9 5v1H27v-1c0-2.2-1.3-3.8-2.9-5A13.5 13.5 0 0 1 32 11Z"
+          fill="#FAF6EF"
         />
+        <path
+          d="M28.2 31.5 30.8 24l2.4 4.6 2.4-4.6 2.6 7.5"
+          stroke="#C8102E"
+          strokeWidth="2.6"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect x="26" y="44" width="12" height="3.4" rx="1.7" fill="#FAF6EF" opacity=".85" />
+        <rect x="27.8" y="49.4" width="8.4" height="3.4" rx="1.7" fill="#FAF6EF" opacity=".85" />
       </svg>
     </span>
   );
@@ -42,7 +52,7 @@ export default function Header() {
         </nav>
         <div className="header-actions">
           <Link className="icon-btn" href="/category/latest" title="Search" aria-label="Search">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
               <circle cx="10.8" cy="10.8" r="6.8" />
               <path d="M16 16 21 21" />
             </svg>

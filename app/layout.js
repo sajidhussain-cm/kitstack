@@ -1,7 +1,22 @@
 import "./globals.css";
+import { Fraunces, Inter } from "next/font/google";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { SITE_URL } from "../lib/posts";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["600", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +53,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
         <Header />
         {children}

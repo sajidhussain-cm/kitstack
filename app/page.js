@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { getAllPosts, getTallPosts } from "../lib/posts";
-import { TOOLS, TOOL_CATEGORIES, toolInitials } from "../lib/tools";
+import { TOOLS } from "../lib/tools";
 import { PostCard, TallCard } from "../components/Cards";
 import ToolCard from "../components/ToolCard";
-import { Stars } from "../components/ReviewBlocks";
 import NewsletterBox from "../components/NewsletterBox";
 
 export const revalidate = 60;
 
-const HERO_CHIPS = [
-  { label: "Video Editing", href: "/tools?c=video" },
-  { label: "Voice & Audio", href: "/tools?c=voice" },
-  { label: "Captions", href: "/tools?c=captions" },
-  { label: "Thumbnails & Design", href: "/tools?c=design" },
-  { label: "Writing & Scripts", href: "/tools?c=writing" },
-  { label: "Podcast", href: "/tools?c=podcast" },
-  { label: "Free Tools", href: "/tools?c=free" },
+// Floating positions for the trending-tool logo cloud in the hero.
+// Sizes/rotations vary tile to tile; delays stagger the float animation.
+const TILE_SPOTS = [
+  { top: 6, left: "6%", size: 88, r: "-4deg", d: "0s" },
+  { top: 0, right: "12%", size: 70, r: "3deg", d: "-2s" },
+  { top: 110, left: 0, size: 76, r: "2deg", d: "-4s" },
+  { top: 98, left: "38%", size: 96, r: "-2deg", d: "-1s" },
+  { top: 94, right: 0, size: 64, r: "5deg", d: "-3s" },
+  { bottom: 0, left: "20%", size: 72, r: "-3deg", d: "-5s" },
+  { bottom: 10, right: "18%", size: 62, r: "4deg", d: "-2.5s" },
 ];
 
 const FEATURED_TOOL_NAMES = [
@@ -99,86 +100,83 @@ export default async function HomePage() {
   const featuredTools = FEATURED_TOOL_NAMES.map((name) =>
     TOOLS.find((t) => t.name === name)
   ).filter(Boolean);
-  const topTools = [...TOOLS].sort((a, b) => b.rating - a.rating).slice(0, 4);
+  const trendingTools = TOOLS.filter((t) => t.trending);
 
   return (
     <>
       {/* ================= HERO ================= */}
       <section className="home-hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="home-hero-img" src="/img/hero-studio.jpg" alt="" aria-hidden="true" />
         <div className="container">
           <div className="home-hero-in">
             <div className="home-hero-grid">
               <div className="home-hero-main">
-                <span className="kicker">The AI tools directory for creators</span>
+                <span className="eyebrow">Reviews · Comparisons · Tutorials</span>
                 <h1>
-                  Find the right AI tool for the job — <em>without the hype.</em>
+                  AI tools, <u>tested</u> and told straight.
                 </h1>
                 <p className="lede">
-                  Search {TOOLS.length} AI tools for video editing, voice, captions, design and
-                  writing. Every one carries our editorial rating and its real pricing type —
-                  researched from official documentation and pricing pages, never paid placements.
-                </p>
-                <form className="hero-search" action="/tools" method="get" role="search">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-                    <circle cx="10.8" cy="10.8" r="6.8" />
-                    <path d="M16 16 21 21" />
-                  </svg>
-                  <input
-                    type="search"
-                    name="q"
-                    placeholder="Search tools — try “captions”, “voice”, “thumbnails”…"
-                    aria-label="Search the tools directory"
-                  />
-                  <button type="submit">Search tools</button>
-                </form>
-                <div className="hero-chips">
-                  <span className="hc-label">Popular:</span>
-                  {HERO_CHIPS.map((chip) => (
-                    <Link key={chip.href} href={chip.href}>
-                      {chip.label}
-                    </Link>
-                  ))}
-                </div>
-                <p className="hero-note">
-                  <b>How we rate:</b> we research every tool, compare it on real creator
-                  workflows, and publish the pros, cons and price alongside the score.
+                  A blog for creators and freelancers: we compare the AI tools behind
+                  today&apos;s channels and studios — video, voice, captions, design and
+                  writing — researched from official documentation and pricing pages, and
+                  rated in the open. Never paid placements.
                 </p>
               </div>
-              <aside className="hero-panel" aria-label="Top rated tools">
-                <h2 className="hero-panel-title">Top rated by our editors</h2>
-                <div className="hero-panel-list">
-                  {topTools.map((tool) => (
-                    <a
-                      className="hero-panel-row"
+              <div className="hero-cloud" aria-label="Trending tools">
+                {trendingTools.map((tool, i) => {
+                  const spot = TILE_SPOTS[i % TILE_SPOTS.length];
+                  let domain = "";
+                  try {
+                    domain = new URL(tool.url).hostname;
+                  } catch {
+                    domain = "";
+                  }
+                  return (
+                    <Link
                       key={tool.name}
-                      href={tool.url}
-                      target="_blank"
-                      rel="sponsored nofollow noopener"
+                      className="float-tile"
+                      href={tool.post ? `/posts/${tool.post}` : "/tools"}
+                      title={`${tool.name} — read our coverage`}
+                      style={{
+                        width: spot.size,
+                        height: spot.size,
+                        top: spot.top,
+                        left: spot.left,
+                        right: spot.right,
+                        bottom: spot.bottom,
+                        "--r": spot.r,
+                        animationDelay: spot.d,
+                      }}
                     >
-                      <span className="tool-tile" style={{ background: tool.color }}>
-                        {toolInitials(tool.name)}
-                      </span>
-                      <span className="hero-panel-meta">
-                        <span className="hero-panel-name">{tool.name}</span>
-                        <span className="hero-panel-cat">
-                          {TOOL_CATEGORIES.find((c) => c.slug === tool.category)?.label}
-                        </span>
-                      </span>
-                      <span className="hero-panel-score">
-                        <Stars rating={tool.rating} size={13} />
-                        <span className="hero-panel-num">{tool.rating.toFixed(1)}</span>
-                      </span>
-                      <span className={`tool-badge ${tool.pricing.toLowerCase()}`}>
-                        {tool.pricing}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-                <Link className="hero-panel-more" href="/tools">
-                  Browse all {TOOLS.length} tools →
-                </Link>
-              </aside>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
+                        alt={tool.name}
+                        loading="lazy"
+                      />
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
+            <form className="hero-search" action="/tools" method="get" role="search">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="M16 16 21 21" />
+              </svg>
+              <input
+                type="search"
+                name="q"
+                placeholder={`Search ${TOOLS.length} tools — try “captions”, “voice”, “thumbnails”…`}
+                aria-label="Search the tools directory"
+              />
+              <button type="submit">Search</button>
+            </form>
+            <p className="hero-note">
+              <b>How we rate:</b> we research every tool, compare it on real creator
+              workflows, and publish the pros, cons and price alongside the score.
+            </p>
           </div>
         </div>
       </section>

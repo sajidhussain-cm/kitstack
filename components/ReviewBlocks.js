@@ -18,14 +18,14 @@ export function Stars({ rating, size = 15 }) {
             <svg viewBox="0 0 24 24" width={size} height={size}>
               <path
                 d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"
-                fill="#d8dde8"
+                fill="#d8cdb4"
               />
               <clipPath id={`starc-${i}-${Math.round(value * 10)}`}>
                 <rect x="0" y="0" width={24 * fill} height="24" />
               </clipPath>
               <path
                 d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"
-                fill="#2563eb"
+                fill="#C8102E"
                 clipPath={`url(#starc-${i}-${Math.round(value * 10)})`}
               />
             </svg>
