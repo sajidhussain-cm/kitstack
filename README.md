@@ -1,8 +1,8 @@
-# RenderWire
+# KitStack
 
 Independent, hands-on reviews of AI tools for video creators and freelancers.
 Built with Next.js (App Router) and plain CSS. The design implements the
-owner-selected "RenderWire" portal layout: navy header with gold accent,
+owner-selected "KitStack" portal layout: navy header with gold accent,
 Trending Now ticker, full-bleed photo hero, most-read tall cards, dense
 latest grid with a Latest Updates rail.
 
@@ -61,7 +61,7 @@ Body Markdown supports `##`/`###` headings, paragraphs, `-` and `1.` lists,
 - Create the GitHub repo and Vercel project, then push (commits are authored
   as the site owner, as Vercel requires).
 - Point `SITE_URL` in `lib/site.js` at the real domain once it is connected
-  (currently `https://www.renderwire.com` as the canonical placeholder).
+  (currently `https://www.kitstack.com` as the canonical placeholder).
 - Connect the newsletter and contact forms to a real inbox/provider — both
   currently confirm in-page only.
 - Add analytics / AdSense once the domain and content are live.

@@ -4,14 +4,14 @@ import { SITE_URL } from "../../lib/posts";
 export const metadata = {
   title: "Affiliate Disclosure",
   description:
-    "How RenderWire earns money from affiliate links — and the rules that keep commissions from ever changing a score or a verdict.",
+    "How KitStack earns money from affiliate links — and the rules that keep commissions from ever changing a score or a verdict.",
   openGraph: {
-    title: "Affiliate Disclosure | RenderWire",
-    description: "How affiliate links work on RenderWire, and why they never change our scores.",
+    title: "Affiliate Disclosure | KitStack",
+    description: "How affiliate links work on KitStack, and why they never change our scores.",
     url: `${SITE_URL}/affiliate-disclosure`,
-    siteName: "RenderWire",
+    siteName: "KitStack",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RenderWire" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
   },
 };
 
@@ -25,7 +25,7 @@ export default function AffiliateDisclosurePage() {
       </div>
       <div className="prose">
         <p>
-          RenderWire is reader-supported. Some links on this site — in reviews, comparisons and
+          KitStack is reader-supported. Some links on this site — in reviews, comparisons and
           tutorials — are affiliate links. If you click one and buy a subscription or product, the
           merchant may pay us a commission. It costs you nothing extra: you pay the same price you
           would pay going direct, and sometimes less when a merchant runs a reader offer.

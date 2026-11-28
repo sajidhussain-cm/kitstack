@@ -12,7 +12,7 @@ const DESCRIPTIONS = {
   "free-tools":
     "Free tiers checked at export time, where the watermarks hide. If a tool is listed here, the free plan is genuinely usable.",
   latest:
-    "Everything new on RenderWire — reviews, comparisons, tutorials and free-tool finds, in the order we published them.",
+    "Everything new on KitStack — reviews, comparisons, tutorials and free-tool finds, in the order we published them.",
 };
 
 export function generateStaticParams() {
@@ -26,12 +26,12 @@ export function generateMetadata({ params }) {
     title: `${cat.label} — AI Tools for Creators`,
     description: DESCRIPTIONS[params.slug],
     openGraph: {
-      title: `${cat.label} | RenderWire`,
+      title: `${cat.label} | KitStack`,
       description: DESCRIPTIONS[params.slug],
       url: `${SITE_URL}/category/${params.slug}`,
-      siteName: "RenderWire",
+      siteName: "KitStack",
       type: "website",
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RenderWire" }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
     },
   };
 }

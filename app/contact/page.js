@@ -4,14 +4,14 @@ import { SITE_URL } from "../../lib/posts";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact the RenderWire desk — corrections, review suggestions and tips about AI tools for creators and freelancers.",
+    "Contact the KitStack desk — corrections, review suggestions and tips about AI tools for creators and freelancers.",
   openGraph: {
-    title: "Contact | RenderWire",
-    description: "Corrections, tips and review suggestions — reach the RenderWire desk.",
+    title: "Contact | KitStack",
+    description: "Corrections, tips and review suggestions — reach the KitStack desk.",
     url: `${SITE_URL}/contact`,
-    siteName: "RenderWire",
+    siteName: "KitStack",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RenderWire" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
   },
 };
 

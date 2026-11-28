@@ -3,14 +3,14 @@ import { SITE_URL } from "../../lib/posts";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "How RenderWire collects, uses and protects information when you read the site, join the newsletter or contact us.",
+    "How KitStack collects, uses and protects information when you read the site, join the newsletter or contact us.",
   openGraph: {
-    title: "Privacy Policy | RenderWire",
-    description: "How RenderWire handles your information — in plain English.",
+    title: "Privacy Policy | KitStack",
+    description: "How KitStack handles your information — in plain English.",
     url: `${SITE_URL}/privacy-policy`,
-    siteName: "RenderWire",
+    siteName: "KitStack",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RenderWire" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
   },
 };
 
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       <div className="prose">
         <h2>What we collect</h2>
         <p>
-          RenderWire is a publication, not a data business. We collect the minimum we need to run
+          KitStack is a publication, not a data business. We collect the minimum we need to run
           the site:
         </p>
         <ul>
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
         </ul>
         <h2>Advertising and cookies</h2>
         <p>
-          RenderWire may display advertising served by third parties, including Google AdSense.
+          KitStack may display advertising served by third parties, including Google AdSense.
           Advertising partners may use cookies to serve ads based on your prior visits to this and
           other websites. You can opt out of personalised advertising through your browser settings
           or Google&apos;s ad settings at any time. Blocking cookies will not block you from

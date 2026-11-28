@@ -17,7 +17,7 @@ export function generateMetadata({ params }) {
       title: post.title,
       description: post.excerpt,
       url: `${SITE_URL}/posts/${post.slug}`,
-      siteName: "RenderWire",
+      siteName: "KitStack",
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
@@ -85,7 +85,7 @@ export default function PostPage({ params }) {
         <div className="disclosure">
           <p className="disclosure-in">
             <strong>A quick note on links:</strong> some links in this article are affiliate links.
-            If you buy through them, RenderWire may earn a commission at no extra cost to you. It
+            If you buy through them, KitStack may earn a commission at no extra cost to you. It
             never changes a score or a verdict — read our full{" "}
             <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
           </p>

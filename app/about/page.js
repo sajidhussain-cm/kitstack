@@ -4,15 +4,15 @@ import { SITE_URL } from "../../lib/posts";
 export const metadata = {
   title: "About Us",
   description:
-    "RenderWire is an independent publication reviewing AI tools for video creators and freelancers. We buy every tool and test it on real client work.",
+    "KitStack is an independent publication reviewing AI tools for video creators and freelancers. We buy every tool and test it on real client work.",
   openGraph: {
-    title: "About Us | RenderWire",
+    title: "About Us | KitStack",
     description:
       "Independent, hands-on reviews of AI tools for creators and freelancers. Bought with our own money, tested on real client work.",
     url: `${SITE_URL}/about`,
-    siteName: "RenderWire",
+    siteName: "KitStack",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "RenderWire" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "KitStack" }],
   },
 };
 
@@ -20,10 +20,10 @@ export default function AboutPage() {
   return (
     <>
       <div className="page-head">
-        <span className="kicker">About RenderWire</span>
+        <span className="kicker">About KitStack</span>
         <h1>Reviews you can check, from people who do the work</h1>
         <p>
-          RenderWire is an independent publication for video creators and freelancers. We test AI
+          KitStack is an independent publication for video creators and freelancers. We test AI
           tools the slow way — on paid client jobs, against real deadlines — and publish everything
           we measure.
         </p>
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <div className="prose">
         <p>
           Most AI tool coverage is written from press releases and launch videos. We started
-          RenderWire because we kept buying tools that won those roundups and lost on actual
+          KitStack because we kept buying tools that won those roundups and lost on actual
           projects: the editor that mangled captions, the clipper that missed every hook, the
           &quot;free&quot; plan that watermarked the export at the last click.
         </p>
@@ -50,7 +50,7 @@ export default function AboutPage() {
         </p>
         <h2>How we make money</h2>
         <p>
-          Some links on RenderWire are affiliate links, and the site will carry advertising. That
+          Some links on KitStack are affiliate links, and the site will carry advertising. That
           revenue never buys a score: vendors do not see reviews before publication, cannot pay
           for placement in rankings, and are told the same thing we tell readers — the numbers are
           the numbers. Our full policy is on the{" "}
