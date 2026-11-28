@@ -96,10 +96,10 @@ export default function AdminLayout({ children }) {
     <div className="adm-shell">
       <aside className="adm-sidebar">
         <Link href="/admin" className="adm-brand">
-          <LogoMark />
           <span className="logo-text">
             Stack<em>loria</em>
           </span>
+          <LogoMark />
         </Link>
         <span className="adm-brand-tag">Admin</span>
 

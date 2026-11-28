@@ -7,21 +7,13 @@ import { NAV } from "../lib/site";
 export function LogoMark() {
   return (
     <span className="logo-mark">
-      <svg width="21" height="21" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path
-          d="M32 11a13.5 13.5 0 0 1 7.9 24.5c-1.6 1.2-2.9 2.8-2.9 5v1H27v-1c0-2.2-1.3-3.8-2.9-5A13.5 13.5 0 0 1 32 11Z"
-          fill="#FAF6EF"
-        />
-        <path
-          d="M28.2 31.5 30.8 24l2.4 4.6 2.4-4.6 2.6 7.5"
-          stroke="#C8102E"
-          strokeWidth="2.6"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <rect x="26" y="44" width="12" height="3.4" rx="1.7" fill="#FAF6EF" opacity=".85" />
-        <rect x="27.8" y="49.4" width="8.4" height="3.4" rx="1.7" fill="#FAF6EF" opacity=".85" />
+      <svg width="22" height="28" viewBox="8 3 48 60" fill="none" aria-hidden="true">
+        <g fill="#C8102E">
+          <path d="M32 8a15 15 0 0 1 8.8 27.2c-1.8 1.3-3.2 3.1-3.2 5.5v1.1H26.4v-1.1c0-2.4-1.4-4.2-3.2-5.5A15 15 0 0 1 32 8Z" />
+          <rect x="25" y="44.6" width="14" height="3.8" rx="1.9" />
+          <rect x="27" y="50.6" width="10" height="3.8" rx="1.9" />
+          <circle cx="32" cy="57.6" r="2.1" />
+        </g>
       </svg>
     </span>
   );
@@ -38,10 +30,10 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-in">
         <Link className="logo" href="/">
-          <LogoMark />
           <span className="logo-text">
             Stack<em>loria</em>
           </span>
+          <LogoMark />
         </Link>
         <nav className="main-nav">
           {NAV.map((item) => (

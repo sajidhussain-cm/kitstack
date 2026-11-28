@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getAllPosts, getTallPosts } from "../lib/posts";
 import { TOOLS } from "../lib/tools";
-import { PostCard, TallCard } from "../components/Cards";
+import { TallCard } from "../components/Cards";
 import ToolCard from "../components/ToolCard";
 import NewsletterBox from "../components/NewsletterBox";
 
@@ -182,6 +182,22 @@ export default async function HomePage() {
       </section>
 
       <div className="container">
+        {/* ================= LATEST ON THE BLOG ================= */}
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <span className="kicker">Fresh off the wire</span>
+              <h2>Latest on the Blog</h2>
+            </div>
+            <Link href="/category/latest">View all →</Link>
+          </div>
+          <div className="tall-row">
+            {latest.map((post) => (
+              <TallCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </section>
+
         {/* ================= FEATURED TOOLS ================= */}
         <section className="section">
           <div className="section-head">
@@ -210,22 +226,6 @@ export default async function HomePage() {
           <div className="tall-row">
             {tall.map((post) => (
               <TallCard key={post.slug} post={post} />
-            ))}
-          </div>
-        </section>
-
-        {/* ================= LATEST ARTICLES ================= */}
-        <section className="section">
-          <div className="section-head">
-            <div>
-              <span className="kicker">Fresh off the wire</span>
-              <h2>Latest articles</h2>
-            </div>
-            <Link href="/category/latest">View all →</Link>
-          </div>
-          <div className="cat-grid" style={{ paddingTop: 0 }}>
-            {latest.map((post) => (
-              <PostCard key={post.slug} post={post} />
             ))}
           </div>
         </section>

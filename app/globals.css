@@ -5,10 +5,11 @@
   --line:#e3dccb; --line-dark:#cfc6b2; --bg:#faf6ef; --bg-soft:#f1eadb; --card:#ffffff;
   --font-display:"Fraunces",Georgia,"Times New Roman",serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-logo:"Bricolage Grotesque","Inter",system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font-body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55}
-h1,h2,h3,.logo-text{font-family:var(--font-display)}
+h1,h2,h3{font-family:var(--font-display)}
 a{text-decoration:none;color:inherit}
 img{display:block}
 .container{max-width:1260px;margin:0 auto;padding:0 24px}
@@ -17,8 +18,8 @@ img{display:block}
 .site-header{position:sticky;top:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:3px double var(--ink)}
 .header-in{display:flex;align-items:center;gap:32px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo-mark{width:37px;height:37px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
-.logo-text{font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.logo-mark{display:flex;align-items:center;justify-content:center;flex:none}
+.logo-text{font-family:var(--font-logo);font-size:25px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 .logo-text em{font-style:normal;color:var(--accent)}
 .main-nav{display:flex;gap:26px;margin-left:6px}
 .main-nav a{font-size:14.5px;font-weight:600;color:var(--ink-soft);padding:5px 1px}

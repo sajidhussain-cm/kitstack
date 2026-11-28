@@ -42,10 +42,10 @@ export default function LoginForm() {
   return (
     <div className="adm-login-card">
       <div className="adm-login-brand">
-        <LogoMark />
         <span className="logo-text">
           Stack<em>loria</em>
         </span>
+        <LogoMark />
       </div>
       <h1>Admin sign in</h1>
 

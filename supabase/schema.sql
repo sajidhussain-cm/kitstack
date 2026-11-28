@@ -1295,3 +1295,228 @@ Seven editors, one clear result. **Descript wins** because it attacks the part o
 
 Prices for every tool in this article were checked in Nov 2026 and will change; check the current tier limits on transcription hours and export resolution before you pay, because that is where the real differences hide. Pick the tool that fits the work you actually get sent — messy audio, tight deadlines and all — and it will pay for itself before the first month is over.', null, null, '[{"label":"Best Overall","tool":"Descript","why":"Text-based editing is the fastest route through talking-head footage, with captions and audio tools among the strongest here."},{"label":"Best Free","tool":"CapCut Desktop","why":"Top-tier captions and a full editor at no cost — the strongest free option we have compared."},{"label":"Best for Finishing","tool":"Premiere Pro","why":"The professional standard for polish, colour and layered audio once the rough cut is done."},{"label":"Best for AI Shots","tool":"Runway","why":"A specialist for generating shots you cannot film — subscribe in the months you need it."}]'::jsonb, '{"columns":["Descript","CapCut Desktop","Premiere Pro","Runway"],"rows":[{"label":"Price","values":["$24/mo","Free / $7.99 Pro","$22.99/mo","$15/mo"]},{"label":"Free plan","values":["Limited free plan","Yes — the editor is free","Free trial only","Limited free plan"]},{"label":"Best for","values":["Talking-head and interview work","Beginners and social cutdowns","Finishing and polished client work","Generating shots you cannot film"]},{"label":"Our rating","values":["9.2 — our winner","Top free pick","The pro standard","Specialist pick"]}]}'::jsonb, '["Fastest rough-cut workflow for speech-driven video","Top-tier captions that are easy to correct","Audio cleanup and filler-word removal built in"]'::jsonb, '["Finishing, colour and layered audio still belong in a timeline editor","Transcription hours are the tier limit that actually bites","Paid — the free route in this group is CapCut"]'::jsonb, null
 );
+
+insert into public.posts (slug, title, excerpt, category, category_label, chip, author, author_role, initials, avatar_color, date, display_date, read_time, image, image_alt, score, verdict, affiliate, featured, tall, published, body, meta_title, meta_description, highlights, compare_table, pros, cons, subscores) values (
+  'best-ai-video-generators-compared', 'Best AI Video Generators in 2026: Runway vs Kling vs Pika vs Luma', 'Text-to-video has split into four very different tools. We compared Runway, Kling, Pika and Luma on output, control, free tiers and the real cost per finished clip — from official pricing pages and what working creators report.', 'comparisons', 'Comparison', 'cmp', 'Sajid Hussain', 'Founder & Editor', 'SH', '#6d5bd0', '2026-11-28', 'Nov 28, 2026', '11 min read', '/img/gear-flatlay.jpg', 'Creator production gear laid out on a desk', '8.4', 'Runway is the generator we rate highest overall: the strongest mix of model quality and editing control in one subscription. Kling is the value pick — the cheapest route to high-motion clips. Pika is the fastest route to playful, social-ready footage, and Luma now suits creators who want an agent-led canvas and will pay for it.', true, false, null, true, '## Four tools, four different answers
+
+A year ago, "AI video generator" meant one race: who could turn a sentence into the most believable ten seconds of footage. That race is over — every tool in this comparison produces clips a client would accept. What separates them now is everything around the generation: what the free tier really gives you, what a finished clip actually costs once you count the failed attempts, and whether the tool helps you edit what it made or leaves you to finish the job somewhere else.
+
+The field has also narrowed. OpenAI''s Sora was discontinued during 2026, and the four tools compared here are where most creators and freelancers have landed: **Runway**, **Kling AI**, **Pika** and **Luma**. Every price and credit figure below comes from each tool''s official pricing page, checked in Nov 2026, and every judgement is based on documented features and what working creators consistently report — not launch trailers.
+
+## How we compared them
+
+We judged the four generators on the jobs they are actually hired for:
+
+- **B-roll and establishing shots:** the five-to-ten-second clips that fill out client videos, ads and explainers
+- **Social-first clips:** vertical, fast, often stylised — output that ships the same day it is made
+- **Image-to-video:** animating a product photo, a thumbnail or a still frame into motion
+- **The cost per keeper:** not the price of one generation, but the price of the three or four generations it usually takes to get one clip worth publishing
+
+That last measure is where the pricing pages stop telling the whole story, and where these tools differ most.
+
+## Runway: the complete package
+
+Runway is the only tool here that treats generation as the start of the job rather than the whole job. Its current flagship, Gen-4.5, sits alongside a genuine editing environment — timeline work, masking and motion tools, and 4K upscaling included on paid plans — so a generated shot can be trimmed, corrected and finished without leaving the subscription you already paid for.
+
+The pricing is credit-based and, to Runway''s credit, transparent. The free plan gives 125 credits, once — enough to learn the interface, not to run a channel. Standard costs $12 a month billed annually ($15 monthly) for 625 credits a month. Runway publishes its rates openly: Gen-4.5 costs 12 credits per second, so a Standard month buys roughly 52 seconds of flagship footage, or about 104 seconds on the cheaper Gen-4 Turbo. Pro, at $28 a month billed annually, raises that to 2,250 credits.
+
+Read that maths honestly and Runway is not cheap. What you are paying for is the ceiling: the strongest combination of output quality and control in this group, and the workflow that wastes the fewest generations getting there. For freelancers billing clients, that trade usually wins. Our full [Runway tutorial](/posts/runway-gen-4-tutorial) walks through the workflow in detail.
+
+## Kling AI: the value pick
+
+Kling built its reputation on motion. Creators consistently rate its handling of people, water, fabric and other fast-moving subjects at or near the top of the category, and it is the tool budget-conscious creators reach for when a scene has to *move*, not just look pretty in a still frame.
+
+Its pricing undercuts everyone. The free plan is unusual: 66 credits a day, every day, for logged-in users — enough for a couple of short test clips daily. The catch is in the fine print: those credits expire after 24 hours, free output carries a watermark, and free clips cannot be used commercially. Standard, at $10 a month, provides 660 credits a month with the watermark and commercial restrictions lifted, and Kling bills by the second — its published credit guide puts 720p generation at 6 credits per second — so a Standard month stretches noticeably further than the headline number suggests.
+
+Kling is a generator, not a studio: you will finish your clips in a separate editor, and its interface rewards patience more than polish. But on cost per usable second of high-motion footage, nothing else in this comparison is close.
+
+## Pika: fast, playful, and quietly bigger than you think
+
+Pika started as the playful option — the home of shareable effects and quick, stylised clips — and that is still its personality. What has changed is its size: Pika is now a multi-model platform. Alongside its own Pika 2.5 model, a subscription unlocks third-party models including Seedance, Kling 4.0 and Veo 3.1, which makes it a surprisingly practical way to rent several generators under one bill.
+
+Its free plan is the most honest in this group in one respect: exports carry **no watermark**. But read the licence before you publish client work — commercial use is not included on the free plan. Starter, at $10 a month ($8 billed annually), includes 600 credits a month and the commercial licence, and every paid tier unlocks all models.
+
+Pika''s ceiling is lower than Runway''s or Kling''s for cinematic realism, and serious editors will still finish elsewhere. For social clips, memes, product teasers and anything that values speed and charm over photorealism, it is the fastest tool here from prompt to published post.
+
+## Luma: from Dream Machine to an agent with a canvas
+
+Luma''s Dream Machine earned its following with natural camera movement — its Ray models grew out of 3D scene reconstruction, and the footage still has a distinctive, physically believable feel. In 2026, though, Luma has rebuilt itself around **Luma Agents**: a canvas workspace where an agent plans, generates and assembles images, video, audio and text together, choosing models on your behalf.
+
+That ambition now carries a professional price. The free route is a trial; the Plus plan costs $30 a month for 10,000 credits and commercial use, with Pro at $90 and Ultra at $300 above it. The older, cheaper Dream Machine tiers that made Luma the budget-friendly option are gone from its pricing page.
+
+The judgement, then, depends on how you work. If you want a single canvas where a campaign''s worth of assets gets planned and produced with minimal tool-switching, Luma''s new shape makes sense and the output quality remains strong. If you simply want to generate video clips, you are paying agent prices for a generator''s job — Kling and Pika both undercut it heavily.
+
+## The real cost per finished clip
+
+Every tool here bills per generation, and almost no generation is a keeper on the first attempt. Budget on three to four tries per usable clip and the monthly picture changes:
+
+| Tool | Entry paid plan | What a month realistically yields |
+|---|---|---|
+| Runway | $12/mo billed annually | Around 52 seconds of Gen-4.5 — a handful of polished shots |
+| Kling AI | $10/mo | Roughly 110 seconds at 720p rates — the most footage per dollar |
+| Pika | $10/mo | Dozens of short social clips across several models |
+| Luma | $30/mo | A full small campaign''s assets, agent-assembled |
+
+The pattern is consistent: Runway sells control, Kling sells seconds, Pika sells speed and variety, and Luma sells delegation. None of those is the wrong product — they are just different products wearing the same label.
+
+## Who should buy what
+
+- **Freelancer producing client video:** Runway Standard or Pro. The editor is the difference — generated shots you can finish in the same tool bill better than raw clips.
+- **Creator who needs lots of moving footage on a budget:** Kling AI Standard, after a week on the free daily credits to learn its prompting style.
+- **Social-first creator or small brand:** Pika Starter. No-watermark free exports to start, a commercial licence when you upgrade, and several models to experiment with.
+- **Marketer running whole campaigns:** Luma Plus, if the agent workflow fits how your team already plans work — and only then.
+- **Complete beginner:** start on Kling''s daily free credits and Pika''s free plan. Between them you will learn what you actually need before paying anyone.
+
+## Our verdict
+
+Four tools, one honest summary. **Runway wins overall** because it is the only generator here that also respects your time after the generation — the editing environment turns interesting clips into finished work, and that is what clients pay for. **Kling is the value pick** and the first subscription most budget creators should buy. **Pika** is the most fun and, thanks to its multi-model catalogue, more practical than its reputation suggests. **Luma** makes excellent footage but has priced itself into a narrower, more professional niche.
+
+Prices and credit rates were checked in Nov 2026 and will change — Kling and Pika in particular adjust tiers often. Before paying, confirm the current per-second credit cost of the model you actually plan to use; that number, not the plan name, decides what your month really buys.', null, null, '[{"label":"Best Overall","tool":"Runway","why":"Top-tier generation plus a real editor in the same subscription — the only tool here that finishes the job."},{"label":"Best Value","tool":"Kling AI","why":"High-motion clips at the lowest cost per second, with a genuinely usable daily free allowance."},{"label":"Best for Social Clips","tool":"Pika","why":"Fast, playful effects and a multi-model catalogue — built for clips that ship the same day."},{"label":"Best Hands-Off Workflow","tool":"Luma","why":"Its agent workspace plans, generates and assembles on one canvas — at a premium price."}]'::jsonb, '{"columns":["Runway","Kling AI","Pika","Luma"],"rows":[{"label":"Price","values":["Standard $12/mo billed annually","Standard $10/mo","Starter $10/mo · $8 billed annually","Plus $30/mo"]},{"label":"Free plan","values":["125 one-time credits","66 credits a day, expiring in 24 hours","Yes — no watermark, no commercial use","Free trial"]},{"label":"Best for","values":["Generated shots plus a real editor","High-motion clips on a budget","Fast, playful social clips","Agent-led campaigns and canvases"]},{"label":"Our rating","values":["8.4 — our winner","8.2","7.8","8.1"]}]}'::jsonb, '["Generation and editing in one subscription — no export-and-finish-elsewhere step","Gen-4.5 output is among the strongest available, with 4K upscaling on paid plans","Credit costs are published per second, so a month of clips can be budgeted in advance"]'::jsonb, '["Standard''s 625 credits buy roughly 52 seconds of Gen-4.5 a month — heavy users will top up","Credits on Standard and Pro expire each cycle instead of rolling over","The free plan''s 125 credits are a one-time allowance, not a monthly one"]'::jsonb, '[{"label":"Generation quality","score":8.6},{"label":"Editing & control","score":9.0},{"label":"Ease of use","score":8.2},{"label":"Value for money","score":7.3}]'::jsonb
+);
+
+insert into public.posts (slug, title, excerpt, category, category_label, chip, author, author_role, initials, avatar_color, date, display_date, read_time, image, image_alt, score, verdict, affiliate, featured, tall, published, body, meta_title, meta_description, highlights, compare_table, pros, cons, subscores) values (
+  'suno-vs-udio', 'Suno vs Udio in 2026: The Download Rule That Decides It', 'A year ago this was a fair fight about sound quality. Then Udio switched off downloads entirely. We compared Suno and Udio on songs, rights and price — from official pricing pages, terms and help centres.', 'comparisons', 'Comparison', 'cmp', 'Sajid Hussain', 'Founder & Editor', 'SH', '#0e7a63', '2026-11-28', 'Nov 28, 2026', '9 min read', '/img/headphones-laptop.jpg', 'Headphones resting beside a laptop on a desk', '8.5', 'Suno wins by default for anyone who publishes: its paid plans include downloads and commercial rights for the songs you make while subscribed. Udio still makes excellent music, but since October 2025 nothing created there can be downloaded or used commercially — for creators, that ends the argument until its licensed platform launches.', true, false, null, true, '## The comparison that changed underneath us
+
+For two years, Suno vs Udio was the AI music debate: two text-to-song tools, judged on whose vocals sounded more human and whose choruses landed harder. Reasonable people disagreed, and the honest answer was "try both."
+
+That debate is over — not because one tool''s sound pulled away, but because of a change that has nothing to do with sound. On 29 October 2025, as part of its settlement and licensing deal with Universal Music Group, Udio announced that downloads from the platform would be unavailable. A Warner Music deal followed in November 2025. Under the transition terms still in place as we checked in Nov 2026, songs made in Udio cannot be downloaded as audio, video or stems on **any** plan, output is limited to personal, non-commercial use, and Udio''s terms state that you may not post your songs to YouTube, Spotify or TikTok at all.
+
+Everything below is checked against each company''s pricing page, terms and help centre, and against what creators who use both tools report. But keep that one fact in view, because it decides most of what follows.
+
+## How we compared them
+
+We judged both tools on the jobs creators actually hire music software for:
+
+- **The theme tune:** a channel intro or podcast theme that has to be recognisably *yours*
+- **The background track:** music that sits under narration without fighting it
+- **The full song:** verses, chorus, structure — something a listener would choose to hear
+- **The client track:** music delivered into someone else''s project, with rights that survive delivery
+
+Three of those four jobs end with a file leaving the app. That is the lens for the whole comparison.
+
+## Sound: closer than the headlines suggest
+
+On pure output, this remains a real contest. Suno''s current models produce the more convincing complete songs for most prompts — vocals with breath and phrasing, choruses that resolve the way a songwriter would resolve them, and a hit rate on first generations that makes it the faster tool to a finished track. Its Premier tier adds a studio environment with stem separation, so a generated song can be pulled apart and properly produced rather than merely accepted.
+
+Udio''s strengths are different and genuine. Producers consistently praise the *feel* of its arrangements, and its editing toolkit — extending sections, remixing, restyling, and inpainting over a weak passage instead of regenerating the whole song — is the more musical workflow of the two. If both tools could export, the sound-and-workflow argument alone might split the verdict by genre and taste.
+
+Both tools, in other words, make music worth hearing. Only one of them currently lets you do anything with it.
+
+## The download rule, in detail
+
+It is worth being precise about Udio''s position, because pricing pages do not advertise it. Udio still sells Free, Standard ($10 a month) and Pro ($30 a month) plans, and generation works as before — you can create, extend, remix and share songs through udio.com links. What the transition terms remove is everything after creation:
+
+- **No downloads** of audio, video or stems, on any tier, including Pro
+- **No commercial use** — output is for personal, non-commercial purposes
+- **No off-platform publishing** — the terms prohibit posting output to streaming and social platforms
+- **Ownership sits with Udio and its licensors**, per its current terms of service
+
+Udio says a licensed platform — built around creating with participating artists'' voices and styles — is coming. As of Nov 2026 it has not launched, and no date is published. Until it does, a Udio subscription buys you a listening room, not a music library.
+
+Suno''s position is the mirror image. Paid plans include downloads and commercial rights for songs created while the subscription is active. The honest caveat, new this year: Suno now caps downloads separately from generation credits — 20 song downloads a month on Pro, 60 on Premier. You can generate hundreds of drafts, but plan your releases around the download allowance.
+
+## Pricing and credits
+
+The sticker prices look identical, which makes the difference in what they buy easy to miss:
+
+- **Suno Pro — $10/mo ($8 billed annually):** 2,500 credits a month, roughly 500 songs'' worth of generation, commercial rights, up to 20 downloads a month
+- **Suno Premier — $30/mo ($24 billed annually):** 10,000 credits, the studio with stems, up to 60 downloads a month, earliest access to new models
+- **Suno Free:** generation with daily credits; songs are non-commercial and cannot be monetised
+- **Udio Standard — $10/mo and Pro — $30/mo:** generous generation credits and the full editing toolkit, with no downloads and no commercial rights at either tier
+
+One more rights detail that catches people out on Suno: commercial rights are not retroactive. A song made on the free plan does not become commercial because you subscribed later — if a track matters, generate it while your paid plan is active.
+
+## Who should buy what
+
+- **YouTuber, podcaster or streamer who needs music in published work:** Suno Pro. It is the only subscription of the two whose output can legally appear in your video this week.
+- **Freelancer delivering music to clients:** Suno Premier, for the stems and the larger download allowance — and keep the subscription active across the delivery window.
+- **Artist releasing songs to streaming:** Suno, on a paid plan, generating the final masters while subscribed.
+- **Hobbyist who makes music for the joy of it:** Udio is still a delightful instrument, and its editing tools teach you arrangement by doing. Just go in knowing the songs live there, and only there.
+- **Anyone mid-project on Udio:** finish listening, keep your links, and do not build a release plan on files you cannot export.
+
+## Our verdict
+
+We do not enjoy verdicts this one-sided, and on sound alone this comparison would be close — Udio''s musicality is real, and in a fair fight it would take rounds off Suno. But a music tool whose music cannot leave the building fails the first test every creator in our audience applies. **Suno wins**, not because it sounds dramatically better, but because it is the only one of the two that currently sells you music you can use.
+
+If Udio''s licensed platform launches with downloads and commercial terms restored, this comparison deserves a full re-run — the underlying tool is too good to write off. Until then: if the song needs to ship, make it in Suno. Prices and terms were checked in Nov 2026; music licensing is moving fast, so re-check both tools'' terms before a commercial release.', null, null, '[{"label":"Best for Publishing","tool":"Suno","why":"Downloads plus commercial rights on paid plans — music that can actually leave the app and earn."},{"label":"Best Songwriting Feel","tool":"Udio","why":"Creators consistently praise its arrangements and in-app editing — inpainting, extend and remix are genuinely class-leading."},{"label":"Best for Video Soundtracks","tool":"Suno","why":"The only one of the two whose output can legally sit under your YouTube video today."},{"label":"Best for Experimenting","tool":"Udio","why":"If you make music for the pleasure of making it, its studio remains a wonderful sandbox."}]'::jsonb, '{"columns":["Suno","Udio"],"rows":[{"label":"Price","values":["Pro $10/mo · Premier $30/mo","Standard $10/mo · Pro $30/mo"]},{"label":"Downloads","values":["Yes — capped at 20 songs/mo on Pro, 60 on Premier","Disabled on every plan since Oct 2025"]},{"label":"Commercial use","values":["Yes, on paid plans, for songs made while subscribed","No — personal, non-commercial use under current terms"]},{"label":"Best for","values":["Finished songs you can publish and monetise","Experimenting and editing inside the app"]},{"label":"Our rating","values":["8.5 — our winner","8.3 — held back by the download ban"]}]}'::jsonb, '["Downloads and commercial rights on paid plans — music you can actually ship","Strong vocals and complete song structures from a single prompt","Premier adds a studio with stem separation for proper post-production"]'::jsonb, '["Downloads are now capped separately from credits — 20 a month on Pro","Free-plan songs carry no commercial rights","Rights cover songs created while subscribed; songs made on the free plan stay non-commercial"]'::jsonb, '[{"label":"Song quality","score":8.6},{"label":"Vocals","score":8.8},{"label":"Workflow & editing","score":8.2},{"label":"Value for money","score":8.4}]'::jsonb
+);
+
+insert into public.posts (slug, title, excerpt, category, category_label, chip, author, author_role, initials, avatar_color, date, display_date, read_time, image, image_alt, score, verdict, affiliate, featured, tall, published, body, meta_title, meta_description, highlights, compare_table, pros, cons, subscores) values (
+  'best-ai-tools-faceless-youtube-channel', 'The Faceless YouTube Stack: AI Tools for Every Step, From Script to Thumbnail', 'A faceless channel is not one tool — it is a pipeline of seven jobs. Here is the stack we would build at $0 and at working budget, with the licence traps that quietly demonetise new channels.', 'tutorials', 'Guide', 'blue', 'Sajid Hussain', 'Founder & Editor', 'SH', '#d6336c', '2026-11-29', 'Nov 29, 2026', '12 min read', '/img/mic-closeup.jpg', 'Studio microphone in close-up, no performer in frame', null, null, false, false, null, true, '## A faceless channel is a pipeline, not a tool
+
+Search for how to start a faceless YouTube channel and you will be sold a single miracle app roughly every ninety seconds. Here is the less exciting truth that working faceless channels are built on: the format is a pipeline of separate jobs — an idea, a script, a voice, the visuals, the edit, the thumbnail, and the Shorts that feed the channel — and no single tool does all of them well. The channels that last are assembled from a small stack of tools that each do one job properly, with a human making the decisions in between.
+
+This guide is the stack we would build, at two budgets: completely free, and a working budget of about $35 a month. Every price comes from the tool''s own pricing page, checked in Nov 2026, and every pick links to our deeper coverage where we have it. Just as important is the last section: the YouTube policy rule that decides whether any of this earns money at all.
+
+## The stack at a glance
+
+| Step | Our pick | Free route | Paid from |
+|---|---|---|---|
+| Ideas & scripts | ChatGPT or Claude | Free plans are enough to start | — |
+| Voice | ElevenLabs | Free tier — non-commercial only | Starter $5/mo |
+| Visuals | InVideo AI | — | From $20/mo |
+| Presenter (optional) | HeyGen | 3 videos a month | Creator $29/mo |
+| Edit & captions | CapCut | Fully free | — |
+| Thumbnails | Canva | Free tier | — |
+| Shorts | Opus Clip | Free tier | From $15/mo |
+| Music | Suno | Free — non-commercial only | Pro $10/mo |
+
+## Step 1: Ideas and scripts — the free step everyone overpays for
+
+The bottleneck of a faceless channel is not production. It is topics. A well-produced video in a niche nobody searches for earns nothing, and a rough video on a format that is taking off can carry a channel. Before any subscription, spend your effort here: mine YouTube''s own search suggestions in your niche, note which small channels have videos performing far above their subscriber count, and keep a list of fifty ideas before you make video one.
+
+For scripting, the free tiers of ChatGPT and Claude are genuinely sufficient — hooks, outlines and full narration scripts are squarely in what both do well, as our [ChatGPT vs Claude comparison](/posts/chatgpt-vs-claude-video-scripts) covers in depth. Pay for a chatbot plan only when your volume, not your quality, demands it.
+
+## Step 2: Voice — where the licence matters more than the sound
+
+Narration is the soul of a faceless video, and ElevenLabs is the practical anchor: the most natural voices in our comparisons, in the accents and languages faceless niches need. Our [ElevenLabs vs Murf comparison](/posts/elevenlabs-vs-murf) goes deep on quality; here, the point that matters is the licence.
+
+ElevenLabs'' free tier includes 10,000 credits a month — and **no commercial rights**. A monetised channel narrated on the free tier is built on a licence violation, and "nobody will notice" is not a business plan. The Starter plan, at $5 a month, includes the commercial licence and 30,000 credits. It is the cheapest meaningful subscription in this entire stack, and it should be the first one you buy — before visuals, before anything.
+
+## Step 3: Visuals — stock assembly or generated scenes
+
+Most faceless formats are narration over visuals, and there are two honest ways to source them.
+
+**Script-to-video assembly** is the fast route: tools like InVideo AI take your script, match stock footage, place the voice and captions, and hand you an editable draft. Paid plans start from $20 a month. The output will not win cinematography awards, but for list, explainer and news-style formats it is publishable today, and it is where most beginners should start.
+
+**Generated scenes** are the distinctive route: Runway, Kling and their rivals create footage that does not exist, which suits history, science, horror and story channels where stock libraries have nothing to show. Our [AI video generators comparison](/posts/best-ai-video-generators-compared) breaks down which generator fits which job — Kling''s free daily credits make experimentation cheap.
+
+Pick based on the format, not the hype: if stock footage of your topic exists, assembly is faster and cheaper. If it doesn''t, generation is not a luxury, it is the only route.
+
+## Step 4: The presenter question — only if the format needs a face
+
+Some faceless formats — software explainers, training, structured lessons — genuinely work better with a presenter. That is the one job AI avatars do well. HeyGen''s free plan allows 3 videos a month, enough to test whether your format benefits; its Creator plan at $29 a month is the working tier.
+
+Our honest advice: most channels do not need this step. An avatar adds cost and an uncanny-valley risk to formats that narration and visuals already carry. Add it when the format asks for a face, not because the marketing made it look effortless.
+
+## Step 5: Edit and captions — the free step that carries the channel
+
+Whatever your visuals source, the edit is where a faceless video becomes watchable: pacing the cuts to the narration, placing captions, mixing the music under the voice. CapCut does all of it free, and its auto-captions are the strongest free option we have compared — our [caption tools comparison](/posts/ai-caption-tools-ranked-by-accuracy) shows why captions are not optional decoration: a large share of faceless viewing happens muted, and captions are also how the algorithm understands your video.
+
+Do not skip the human pass here. Auto-captions mishear names and numbers, and a two-minute correction pass is the difference between a channel that looks automated and one that looks professional.
+
+## Step 6: Thumbnails and Shorts — the growth engine
+
+Faceless channels live or die on packaging. Canva''s free tier remains the default thumbnail tool for a reason — our roundup of [free thumbnail tools](/posts/free-ai-thumbnail-tools-no-watermark) covers the alternatives — and the discipline matters more than the tool: one clear subject, three words or fewer, readable at phone size.
+
+For Shorts, Opus Clip turns each long video into captioned clips; it has a free tier, with paid plans from $15 a month. If its pricing pushes you to shop around, our [Opus Clip alternatives](/posts/opus-clip-alternatives) comparison covers the rivals. A long video that does not also ship as three Shorts is leaving its cheapest discovery channel unused.
+
+## Step 7: Music — buy the rights, not just the track
+
+Background music is the quiet licence trap of faceless channels. Suno''s Pro plan, at $10 a month, includes downloads and commercial rights for songs made while subscribed — channel themes, beds and outros you can safely monetise. Its free tier, like ElevenLabs'', is non-commercial. And note the trap our [Suno vs Udio comparison](/posts/suno-vs-udio) documents: Udio currently allows no downloads and no commercial use at all, so however good a track sounds there, it cannot legally sit under your video.
+
+## What the whole stack costs
+
+- **The $0 stack:** ChatGPT or Claude free for scripts, ElevenLabs free for practice videos, Kling''s daily credits and stock assembly trials for visuals, CapCut for the edit, Canva for thumbnails, Opus Clip''s free tier for Shorts. Real, workable — and non-commercial at the voice and music steps, so treat it as your rehearsal stack, not your business.
+- **The working stack — about $35/mo:** ElevenLabs Starter ($5) for a licensed voice, InVideo AI (from $20) for assembly, Suno Pro ($10) for licensed music, and the free tiers of CapCut, Canva and Opus Clip around them. Add HeyGen Creator ($29) only if your format needs a presenter, and a generator subscription only if your niche needs scenes that stock cannot supply.
+
+## The rule that decides whether any of this earns money
+
+Everything above is machinery. YouTube''s monetisation rules decide whether the machinery pays. The platform''s policy is consistent and worth understanding precisely: AI use is allowed, realistic AI content must be disclosed, and — the part that ends channels — **mass-produced, repetitive content made to farm views without original value is not monetisable**, however it was produced. Templates with the nouns swapped, the same script structure across fifty videos, narration nobody edited: that is the pattern the policy targets.
+
+The defence is unglamorous and entirely within your control: original research in the script, a voice and structure that vary with the topic, a human editorial pass on every video, and packaging made per-video rather than per-template. Faceless channels that treat the tools as a production line under human direction keep monetising. Channels that treat them as an autopilot eventually meet the policy.
+
+## Our verdict
+
+Build the pipeline in order: ideas first, a licensed voice second, visuals matched to your format, a free edit-and-caption step, and packaging that treats every video as its own product. Start on the $0 stack to prove the niche, move to the working stack the moment the channel earns its first dollar, and never let a free tier''s licence terms be the reason a growing channel gets demonetised. The tools are the easy part — the stack above is proven. The editorial judgement between the steps is the channel.', null, null, null, null, null, null, null
+);

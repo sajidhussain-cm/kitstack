@@ -8,10 +8,10 @@ export default function Footer() {
         <div className="foot-grid">
           <div>
             <Link className="logo" href="/">
-              <LogoMark />
               <span className="logo-text">
                 Stack<em>loria</em>
               </span>
+              <LogoMark />
             </Link>
             <p className="foot-about">
               Independent reviews and comparisons of AI tools for video creators and freelancers,
