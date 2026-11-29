@@ -3,18 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { getSupabaseBrowserClient } from "../../lib/supabase/client";
-import { isSupabaseConfigured } from "../../lib/supabase/config";
-import { LogoMark } from "../../components/Header";
+import { LogoMark, Wordmark } from "../../components/Header";
 
 export default function AdminLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const isLoginPage = pathname === "/admin/login";
-  const configured = isSupabaseConfigured();
 
-  const [state, setState] = useState("checking"); // checking | ready | signed-out
-  const [email, setEmail] = useState("");
+  const [state, setState] = useState("checking"); // checking | ready
+  const [siteName, setSiteName] = useState("Stackloria");
+  const [usingDefaultPassword, setUsingDefaultPassword] = useState(false);
 
   // The admin has its own chrome — hide the public site header/footer.
   useEffect(() => {
@@ -23,53 +21,51 @@ export default function AdminLayout({ children }) {
   }, []);
 
   useEffect(() => {
-    if (isLoginPage || !configured) return;
-    const supabase = getSupabaseBrowserClient();
+    if (isLoginPage) return;
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      if (data.session) {
-        setEmail(data.session.user.email || "");
-        setState("ready");
-      } else {
-        setState("signed-out");
-        router.replace("/admin/login");
-      }
-    });
+    fetch("/api/admin/session")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        if (data?.authed) {
+          setUsingDefaultPassword(Boolean(data.usingDefaultPassword));
+          setState("ready");
+        } else {
+          router.replace("/admin/login");
+        }
+      })
+      .catch(() => {
+        if (active) router.replace("/admin/login");
+      });
     return () => {
       active = false;
     };
-  }, [isLoginPage, configured, router]);
+  }, [isLoginPage, router]);
+
+  useEffect(() => {
+    if (isLoginPage || state !== "ready") return;
+    let active = true;
+    fetch("/api/admin/settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.settings?.siteName) {
+          setSiteName(data.settings.siteName);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isLoginPage, state, pathname]);
 
   async function signOut() {
-    const supabase = getSupabaseBrowserClient();
-    if (supabase) await supabase.auth.signOut();
+    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
     router.replace("/admin/login");
+    router.refresh();
   }
 
   if (isLoginPage) {
     return <div className="adm-login-wrap">{children}</div>;
-  }
-
-  if (!configured) {
-    return (
-      <div className="adm-shell">
-        <div className="adm-main">
-          <div className="adm-notice">
-            <h1>The admin panel is not switched on yet</h1>
-            <p>
-              This site is still running on its local post files. To turn the
-              admin panel on, connect the site to Supabase — the steps are in
-              the <strong>ADMIN-SETUP.md</strong> file in the project folder.
-              It takes about ten minutes and only has to be done once.
-            </p>
-            <Link className="btn btn-blue" href="/">
-              ← Back to the site
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
   }
 
   if (state !== "ready") {
@@ -85,6 +81,7 @@ export default function AdminLayout({ children }) {
   const navClass = (key) => {
     if (key === "dashboard") return pathname === "/admin" ? "on" : "";
     if (key === "new") return pathname === "/admin/posts/new" ? "on" : "";
+    if (key === "settings") return pathname === "/admin/settings" ? "on" : "";
     // posts: the list and the edit screens
     return pathname === "/admin/posts" ||
       (pathname.startsWith("/admin/posts/") && pathname !== "/admin/posts/new")
@@ -96,9 +93,7 @@ export default function AdminLayout({ children }) {
     <div className="adm-shell">
       <aside className="adm-sidebar">
         <Link href="/admin" className="adm-brand">
-          <span className="logo-text">
-            Stack<em>loria</em>
-          </span>
+          <Wordmark name={siteName} />
           <LogoMark />
         </Link>
         <span className="adm-brand-tag">Admin</span>
@@ -113,11 +108,20 @@ export default function AdminLayout({ children }) {
           <Link href="/admin/posts/new" className={navClass("new")}>
             New Post
           </Link>
+          <Link href="/admin/settings" className={navClass("settings")}>
+            Site Settings
+          </Link>
           <Link href="/">View Site ↗</Link>
         </nav>
 
         <div className="adm-side-user">
-          <span className="adm-user-email">{email}</span>
+          {usingDefaultPassword && (
+            <span className="adm-user-email">
+              Default password in use — set ADMIN_PASSWORD in Vercel to change
+              it.
+            </span>
+          )}
+          <span className="adm-user-email">Signed in as Admin</span>
           <button type="button" className="adm-signout" onClick={signOut}>
             Logout
           </button>

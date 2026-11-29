@@ -2,41 +2,44 @@ import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { SITE_URL } from "../lib/posts";
+import { getSettings } from "../lib/admin-store";
 
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Stackloria — AI Tool News, Tests & Rankings for Creators",
-    template: "%s | Stackloria",
-  },
-  description:
-    "Independent reviews and comparisons of AI tools for video creators and freelancers — researched from official documentation, pricing pages and real-world reports, with our editorial ratings in the open.",
-  openGraph: {
-    title: "Stackloria — AI Tool News, Tests & Rankings for Creators",
-    description:
-      "AI tool reviews, comparisons and tutorials for creators and freelancers. Researched from official sources, rated in the open.",
-    url: `${SITE_URL}/`,
-    siteName: "Stackloria",
-    type: "website",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Stackloria — AI tools for creators, compared honestly",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Stackloria — AI Tool News, Tests & Rankings for Creators",
-    description:
-      "AI tool reviews, comparisons and tutorials for creators and freelancers.",
-    images: ["/og.jpg"],
-  },
-};
+export async function generateMetadata() {
+  const settings = await getSettings();
+  const title = `${settings.siteName} — ${settings.tagline}`;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: title,
+      template: `%s | ${settings.siteName}`,
+    },
+    description: settings.description,
+    openGraph: {
+      title,
+      description: settings.description,
+      url: `${SITE_URL}/`,
+      siteName: settings.siteName,
+      type: "website",
+      images: [
+        {
+          url: "/og.jpg",
+          width: 1200,
+          height: 630,
+          alt: `${settings.siteName} — AI tools for creators, compared honestly`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: settings.description,
+      images: ["/og.jpg"],
+    },
+  };
+}
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const settings = await getSettings();
   return (
     <html lang="en">
       <head>
@@ -52,7 +55,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Header />
+        <Header siteName={settings.siteName} />
         {children}
         <Footer />
       </body>

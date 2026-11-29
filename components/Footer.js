@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { LogoMark } from "./Header";
+import { LogoMark, Wordmark } from "./Header";
+import { getSettings } from "../lib/admin-store";
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getSettings();
   return (
     <footer>
       <div className="container">
         <div className="foot-grid">
           <div>
             <Link className="logo" href="/">
-              <span className="logo-text">
-                Stack<em>loria</em>
-              </span>
+              <Wordmark name={settings.siteName} />
               <LogoMark />
             </Link>
             <p className="foot-about">
@@ -72,7 +72,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bar">
-          <span>© 2026 Stackloria. All rights reserved.</span>
+          <span>© 2026 {settings.siteName}. All rights reserved.</span>
           <span>Some links are affiliate links — they never change our scores.</span>
           <span className="right">Made for creators, by creators.</span>
         </div>

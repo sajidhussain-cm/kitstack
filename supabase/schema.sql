@@ -1520,3 +1520,27 @@ The defence is unglamorous and entirely within your control: original research i
 
 Build the pipeline in order: ideas first, a licensed voice second, visuals matched to your format, a free edit-and-caption step, and packaging that treats every video as its own product. Start on the $0 stack to prove the niche, move to the working stack the moment the channel earns its first dollar, and never let a free tier''s licence terms be the reason a growing channel gets demonetised. The tools are the easy part — the stack above is proven. The editorial judgement between the steps is the channel.', null, null, null, null, null, null, null
 );
+
+-- ----------------------------------------------------------------------------
+-- Site settings + admin document — key/value store the /admin panel
+-- saves into when Supabase is connected (see ADMIN-SETUP.md). The app
+-- stores a single row: key "stackloria.admin", value = the whole admin
+-- document as JSON (site settings, and the posts list once the owner
+-- edits posts in the panel). Settings are shown on the public website,
+-- so reads are open; writes only happen through the site's server using
+-- the service-role key, which bypasses row level security — there is
+-- deliberately no public write policy.
+-- ----------------------------------------------------------------------------
+create table if not exists public.site_settings (
+  key text primary key,
+  value text not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_settings enable row level security;
+
+drop policy if exists "settings: anyone can read" on public.site_settings;
+create policy "settings: anyone can read"
+  on public.site_settings for select
+  to anon, authenticated
+  using (true);

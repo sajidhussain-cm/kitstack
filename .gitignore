@@ -7,3 +7,6 @@ out/
 # local environment variables (Supabase keys live in Vercel, not in git)
 .env*.local
 .env
+
+# admin panel local store (written by /admin when Supabase is not connected)
+data/

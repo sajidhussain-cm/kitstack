@@ -2,7 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV } from "../lib/site";
+import { NAV, SITE_NAME, wordmarkParts } from "../lib/site";
+
+export function Wordmark({ name }) {
+  const parts = wordmarkParts(name || SITE_NAME);
+  return (
+    <span className="logo-text">
+      {parts.head}
+      {parts.tail ? <em>{parts.tail}</em> : null}
+    </span>
+  );
+}
 
 export function LogoMark() {
   return (
@@ -19,7 +29,7 @@ export function LogoMark() {
   );
 }
 
-export default function Header() {
+export default function Header({ siteName }) {
   const pathname = usePathname();
   const isActive = (item) => {
     if (item.slug === "latest") return pathname === "/" || pathname === "/category/latest";
@@ -30,9 +40,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-in">
         <Link className="logo" href="/">
-          <span className="logo-text">
-            Stack<em>loria</em>
-          </span>
+          <Wordmark name={siteName} />
           <LogoMark />
         </Link>
         <nav className="main-nav">

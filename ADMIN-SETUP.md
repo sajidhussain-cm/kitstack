@@ -1,95 +1,75 @@
-# Admin Panel Setup
+# Admin Panel
 
-The admin panel lives at **`/admin`** on the website. It lets you add, edit
-and delete blog posts from any browser — no code, no files to touch.
+The admin panel lives at **`/admin`** on the website (sign in at
+**`/admin/login`**). It is working now — no setup is required to use it.
 
-Until the one-time setup below is done, the website keeps running on its
-local post files exactly as it does now. Nothing breaks either way.
+From the panel you can:
 
-You need two things, both free:
+- **Posts** — create, edit and delete articles, set each one Published or
+  Draft, mark a post Featured (the big homepage story), set its category,
+  hero image, author, SEO title/description, score and verdict.
+- **Site Settings** — change the site name, tagline and the description
+  search engines show. The new wording appears across the public site
+  within about a minute.
 
-- A **Supabase** account — this is the database where posts will live.
-- The two connection keys from that Supabase project, added to **Vercel**.
+Changes show up on the public site within about a minute — no redeploy
+needed for new or edited posts.
 
-Time needed: about 10 minutes, once.
+## The password
 
----
+The panel is guarded by a single password.
 
-## Step 1 — Create the Supabase project
+- **Current default password: `stackloria-admin`**
+- To use your own password, add an environment variable in Vercel:
+  1. Go to [vercel.com](https://vercel.com), open this site's project.
+  2. Open **Settings → Environment Variables**.
+  3. Add: Name `ADMIN_PASSWORD`, Value = your new password,
+     Environment = Production.
+  4. Redeploy once (Deployments tab → newest deployment → ⋯ → Redeploy)
+     so the new password takes effect.
+- Changing the password signs out every open admin session.
+- Until `ADMIN_PASSWORD` is set, the panel shows a reminder that the
+  default password is in use.
 
-1. Go to [supabase.com](https://supabase.com) and sign up / sign in.
-2. Click **New project**.
-3. Give it any name (for example `kitstack`), set a database password
-   (save it in your password manager — you will not need it day to day),
-   pick the region closest to your readers, and click **Create new project**.
-4. Wait a minute or two while it is set up.
+## Where the data is kept
 
-## Step 2 — Create the posts table and load the current articles
+The panel follows the same storage pattern as the owner's other sites:
 
-1. In the Supabase project, open **SQL Editor** in the left sidebar.
-2. Click **New query**.
-3. Open the file **`supabase/schema.sql`** from this project folder, copy
-   the whole file, and paste it into the query box.
-4. Click **Run**. You should see "Success. No rows returned".
-5. To check it worked: open **Table Editor → posts**. The site's current
-   10 articles should be listed there.
+1. **Supabase (optional, for permanent shared storage).** When the
+   Supabase environment variables are set — `NEXT_PUBLIC_SUPABASE_URL`,
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` and the server-only
+   `SUPABASE_SERVICE_ROLE_KEY` — settings and panel-saved posts are
+   stored in the `site_settings` table (one JSON document, key
+   `stackloria.admin`; the table is defined in `supabase/schema.sql`).
+2. **Local file (the fallback, active today).** Without Supabase, the
+   panel stores the same document in `data/admin.json` on the server,
+   so the panel works immediately. On serverless hosting this file is
+   per-instance, which is why connecting Supabase is the recommended
+   upgrade for permanent storage.
+3. **Built-in defaults.** If neither store has anything yet, the site
+   runs on the markdown articles in `content/posts/` and the default
+   name/tagline/description in the code — exactly as it did before the
+   panel existed. The first time you save a post in the panel, the
+   current articles are carried into the panel's store automatically,
+   so nothing is lost.
 
-## Step 3 — Create your admin login
+## Optional: connect Supabase later
 
-1. In Supabase, open **Authentication** in the left sidebar, then **Users**.
-2. Click **Add user → Create new user**.
-3. Enter **your email** and a **strong password**, and tick
-   **Auto Confirm User** if that option appears.
-4. Click **Create user**.
-
-This email and password are what you will use on the website's
-`/admin/login` page. There is no public sign-up — only users you create
-here can ever sign in.
-
-## Step 4 — Copy the two connection keys
-
-1. In Supabase, open **Project Settings** (the gear icon) → **API**.
-2. You will see **Project URL** and, under Project API keys, the
-   **anon / public** key. You need both in the next step.
-   (Ignore the `service_role` key — the website never uses it, and it
-   should stay private.)
-
-## Step 5 — Add the keys to Vercel
-
-1. Go to [vercel.com](https://vercel.com), open this site's project.
-2. Open **Settings → Environment Variables**.
-3. Add the first variable:
-   - Name: `NEXT_PUBLIC_SUPABASE_URL`
-   - Value: paste the **Project URL** from Step 4.
-4. Add the second variable:
-   - Name: `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - Value: paste the **anon / public** key from Step 4.
-5. Leave the environment set to **Production** (the default) for both.
-
-## Step 6 — Redeploy the site
-
-Environment variables only take effect on a new deployment:
-
-1. In Vercel, open the **Deployments** tab.
-2. On the newest deployment, click the **⋯** menu → **Redeploy**.
-3. Wait for it to finish (about a minute).
-
-## Step 7 — Sign in and write
-
-1. Visit **`https://<your-site>/admin/login`**.
-2. Sign in with the email and password from Step 3.
-3. You will see every post, published and draft. **Edit** opens a post,
-   **Delete** removes it, and **+ New post** starts a fresh one.
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In **SQL Editor**, paste and run `supabase/schema.sql` from this
+   project folder (it creates the `posts` and `site_settings` tables).
+3. In **Project Settings → API**, copy the Project URL and the anon key,
+   and the service-role key.
+4. In Vercel → Settings → Environment Variables, add
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and
+   `SUPABASE_SERVICE_ROLE_KEY` (Production), then redeploy.
 
 Good to know:
 
-- Changes show up on the public site within about a minute — no redeploy
-  needed for new or edited posts.
-- A post with **Published** switched off is a draft: only you can see it,
-  in the admin list.
+- A post with **Published** switched off is a draft: only you can see
+  it, in the admin list.
 - Marking a post **Featured** puts it in the big homepage hero slot.
-- The **"Most-read" row position** (1–4) controls the tall cards under the
-  hero on the homepage.
-- If the keys are ever removed from Vercel, the site falls back to the
-  local post files in `content/posts/` and keeps working — the admin
-  panel simply switches off until the keys are back.
+- The **"Most-read" row position** (1–4) controls the tall cards under
+  the hero on the homepage.
+- There is no public sign-up for the panel — the password is the only
+  way in, so keep it private.

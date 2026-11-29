@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getSupabaseBrowserClient } from "../../lib/supabase/client";
 
 const CATEGORY_OPTIONS = [
   { slug: "reviews", label: "Reviews", categoryLabel: "Review", chip: "rev" },
@@ -182,11 +181,6 @@ export default function PostEditor({ mode, initialRow }) {
     if (!slug) return setError("Please give the post a URL slug.");
     if (!form.date) return setError("Please pick a publish date.");
 
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      return setError("The admin panel is not connected to Supabase yet.");
-    }
-
     const payload = {
       slug,
       title: form.title.trim(),
@@ -216,27 +210,29 @@ export default function PostEditor({ mode, initialRow }) {
     };
 
     setSaving(true);
-    let saveError = null;
-    if (isEdit) {
-      ({ error: saveError } = await supabase
-        .from("posts")
-        .update(payload)
-        .eq("id", initialRow.id));
-    } else {
-      ({ error: saveError } = await supabase.from("posts").insert(payload));
-    }
-    setSaving(false);
-
-    if (saveError) {
-      if (saveError.code === "23505") {
-        setError(
-          `The slug “${slug}” is already used by another post. Change the slug and save again.`
-        );
-      } else {
-        setError(`The post could not be saved (${saveError.message}).`);
+    try {
+      const res = await fetch(
+        isEdit
+          ? `/api/admin/posts/${encodeURIComponent(initialRow.slug)}`
+          : "/api/admin/posts",
+        {
+          method: isEdit ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setSaving(false);
+        setError(data.error || "The post could not be saved. Please try again.");
+        return;
       }
+    } catch {
+      setSaving(false);
+      setError("The post could not be saved. Please try again.");
       return;
     }
+    setSaving(false);
 
     router.push("/admin/posts");
     router.refresh();

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getSupabaseBrowserClient } from "../../lib/supabase/client";
 
 function formatDate(iso) {
   if (!iso) return "—";
@@ -20,24 +19,16 @@ export default function Dashboard() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) return;
     let active = true;
-    supabase
-      .from("posts")
-      .select("id, slug, title, category, date, published, featured")
-      .order("date", { ascending: false })
-      .order("created_at", { ascending: false })
-      .then(({ data, error: fetchError }) => {
+    fetch("/api/admin/posts")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("load"))))
+      .then((data) => {
+        if (active) setPosts(data.posts || []);
+      })
+      .catch(() => {
         if (!active) return;
-        if (fetchError) {
-          setError(
-            "The posts could not be loaded. If the database table has not been created yet, run the schema.sql file in Supabase first (see ADMIN-SETUP.md)."
-          );
-          setPosts([]);
-          return;
-        }
-        setPosts(data || []);
+        setError("The posts could not be loaded. Please refresh the page.");
+        setPosts([]);
       });
     return () => {
       active = false;
@@ -90,8 +81,7 @@ export default function Dashboard() {
         </div>
         {recent.length === 0 ? (
           <p className="adm-help" style={{ margin: 0 }}>
-            No posts yet. Write the first one, or load the existing articles by
-            running the seed data in schema.sql (see ADMIN-SETUP.md).
+            No posts yet. Write the first one with the button above.
           </p>
         ) : (
           <ul className="adm-recent">

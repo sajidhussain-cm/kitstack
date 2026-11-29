@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getSupabaseBrowserClient } from "../../lib/supabase/client";
 import PostEditor from "./PostEditor";
 
 export default function EditPostLoader({ slug }) {
@@ -10,21 +9,22 @@ export default function EditPostLoader({ slug }) {
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) return;
     let active = true;
-    supabase
-      .from("posts")
-      .select("*")
-      .eq("slug", slug)
-      .single()
-      .then(({ data, error }) => {
+    fetch(`/api/admin/posts/${encodeURIComponent(slug)}`)
+      .then((res) => {
+        if (res.status === 404) return null;
+        return res.ok ? res.json() : Promise.reject(new Error("load"));
+      })
+      .then((data) => {
         if (!active) return;
-        if (error || !data) {
+        if (!data?.post) {
           setMissing(true);
           return;
         }
-        setRow(data);
+        setRow(data.post);
+      })
+      .catch(() => {
+        if (active) setMissing(true);
       });
     return () => {
       active = false;

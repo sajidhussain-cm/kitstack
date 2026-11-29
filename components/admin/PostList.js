@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getSupabaseBrowserClient } from "../../lib/supabase/client";
 import { CATEGORIES } from "../../lib/site";
 
 function formatDate(iso) {
@@ -20,27 +19,19 @@ export default function PostList() {
   const [posts, setPosts] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [deletingId, setDeletingId] = useState(null);
+  const [deletingSlug, setDeletingSlug] = useState(null);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) return;
     let active = true;
-    supabase
-      .from("posts")
-      .select("id, slug, title, category, date, published, featured")
-      .order("date", { ascending: false })
-      .order("created_at", { ascending: false })
-      .then(({ data, error: fetchError }) => {
+    fetch("/api/admin/posts")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("load"))))
+      .then((data) => {
+        if (active) setPosts(data.posts || []);
+      })
+      .catch(() => {
         if (!active) return;
-        if (fetchError) {
-          setError(
-            "The posts could not be loaded. If the database table has not been created yet, run the schema.sql file in Supabase first (see ADMIN-SETUP.md)."
-          );
-          setPosts([]);
-          return;
-        }
-        setPosts(data || []);
+        setError("The posts could not be loaded. Please refresh the page.");
+        setPosts([]);
       });
     return () => {
       active = false;
@@ -52,20 +43,22 @@ export default function PostList() {
       `Delete “${post.title}”?\n\nThis removes the post from the site. This cannot be undone.`
     );
     if (!ok) return;
-    const supabase = getSupabaseBrowserClient();
-    setDeletingId(post.id);
+    setDeletingSlug(post.slug);
     setError("");
     setNotice("");
-    const { error: deleteError } = await supabase
-      .from("posts")
-      .delete()
-      .eq("id", post.id);
-    setDeletingId(null);
-    if (deleteError) {
+    try {
+      const res = await fetch(
+        `/api/admin/posts/${encodeURIComponent(post.slug)}`,
+        { method: "DELETE" }
+      );
+      if (!res.ok) throw new Error("delete");
+    } catch {
+      setDeletingSlug(null);
       setError("That post could not be deleted. Please try again.");
       return;
     }
-    setPosts((prev) => prev.filter((p) => p.id !== post.id));
+    setDeletingSlug(null);
+    setPosts((prev) => prev.filter((p) => p.slug !== post.slug));
     setNotice(`“${post.title}” was deleted.`);
   }
 
@@ -98,8 +91,7 @@ export default function PostList() {
         <div className="adm-empty">
           <h2>No posts yet</h2>
           <p>
-            Write the first one, or load the existing articles by running the
-            seed data in schema.sql (see ADMIN-SETUP.md).
+            Write the first one — it will appear here and on the site.
           </p>
           <Link className="btn btn-blue" href="/admin/posts/new">
             + Write a post
@@ -119,7 +111,7 @@ export default function PostList() {
             </thead>
             <tbody>
               {posts.map((post) => (
-                <tr key={post.id}>
+                <tr key={post.slug}>
                   <td className="adm-title-cell">
                     <Link href={`/admin/posts/${post.slug}/edit`}>
                       {post.title}
@@ -152,9 +144,9 @@ export default function PostList() {
                       type="button"
                       className="adm-delete"
                       onClick={() => deletePost(post)}
-                      disabled={deletingId === post.id}
+                      disabled={deletingSlug === post.slug}
                     >
-                      {deletingId === post.id ? "Deleting…" : "Delete"}
+                      {deletingSlug === post.slug ? "Deleting…" : "Delete"}
                     </button>
                   </td>
                 </tr>
