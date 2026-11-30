@@ -16,7 +16,7 @@ export function PostCard({ post }) {
     <article className="card">
       <Link className="thumb" href={`/posts/${post.slug}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={post.image} alt={post.imageAlt || ""} />
+        <img src={post.image} alt={post.imageAlt || ""} loading="lazy" decoding="async" />
         <span className={`chip ${post.chip}`}>{post.categoryLabel}</span>
       </Link>
       <div className="card-body">
@@ -40,7 +40,7 @@ export function TallCard({ post }) {
   return (
     <Link className="tall-card" href={`/posts/${post.slug}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={post.image} alt={post.imageAlt || ""} />
+      <img src={post.image} alt={post.imageAlt || ""} loading="lazy" decoding="async" />
       <div className="tc-body">
         <span className={`chip ${post.chip}`}>{post.categoryLabel}</span>
         <h3>{post.title}</h3>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV, SITE_NAME, wordmarkParts } from "../lib/site";
@@ -31,10 +32,16 @@ export function LogoMark() {
 
 export default function Header({ siteName }) {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const isActive = (item) => {
     if (item.slug === "latest") return pathname === "/" || pathname === "/category/latest";
     return pathname === item.href || pathname.startsWith(item.href + "/");
   };
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <header className="site-header">
@@ -43,7 +50,7 @@ export default function Header({ siteName }) {
           <Wordmark name={siteName} />
           <LogoMark />
         </Link>
-        <nav className="main-nav">
+        <nav className="main-nav" aria-label="Main">
           {NAV.map((item) => (
             <Link key={item.slug} href={item.href} className={isActive(item) ? "active" : undefined}>
               {item.label}
@@ -57,11 +64,41 @@ export default function Header({ siteName }) {
               <path d="M16 16 21 21" />
             </svg>
           </Link>
-          <Link className="btn btn-blue" href="/#newsletter">
+          <Link className="btn btn-blue subscribe-btn" href="/#newsletter">
             Subscribe free
           </Link>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <path d="M5 5l14 14M19 5L5 19" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile">
+          {NAV.map((item) => (
+            <Link key={item.slug} href={item.href} className={isActive(item) ? "active" : undefined}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/#newsletter" className="mobile-nav-sub">
+            Subscribe free — the Sunday Toolkit
+          </Link>
+        </nav>
+      )}
       <div className="ticker">
         <div className="container">
           <span className="tlabel">TRENDING NOW</span>

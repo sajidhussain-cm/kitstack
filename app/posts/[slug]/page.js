@@ -147,6 +147,19 @@ export default async function PostPage({ params }) {
         </div>
       )}
 
+      <section className="author-card" aria-label="About the author">
+        <Avatar post={post} size={56} />
+        <div className="author-card-body">
+          <span className="author-kicker">Written by</span>
+          <h3>{post.author}</h3>
+          <p>
+            {post.authorRole} of Stackloria. Every article here is researched from official
+            documentation, published pricing and real-world reports — then rated in the open,
+            never sponsored. <Link href="/about#how-we-test">How we compare tools →</Link>
+          </p>
+        </div>
+      </section>
+
       {related.length > 0 && (
         <section className="section related">
           <div className="section-head">
