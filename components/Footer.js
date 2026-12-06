@@ -59,6 +59,7 @@ export default async function Footer() {
               <li><Link href="/about#how-we-test">How we compare</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link href="/terms">Terms of Service</Link></li>
               <li><Link href="/affiliate-disclosure">Affiliate Disclosure</Link></li>
             </ul>
           </div>
